@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+  name="viewport"
+  content="width=device-width, initial-scale=1.0">
+
+  <title>Reports & Analytics</title>
+
+  <!-- Tailwind CSS -->
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Chart JS -->
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Font Awesome -->
+
+  <link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+<script>
+
+tailwind.config = {
+
+  darkMode: 'class'
+
+}
+
+</script>
+</head>
+
+<body class="bg-slate-100 dark:bg-slate-900 transition duration-300">
+
+<!-- Main Layout -->
+
+<div class="flex min-h-screen relative">
+<!-- Mobile Menu Button -->
+
+<button
+id="menuBtn"
+onclick="toggleSidebar()"
+class="lg:hidden fixed top-5 left-5 z-50 bg-orange-500 text-white w-14 h-14 rounded-2xl shadow-xl">
+
+  <i class="fa-solid fa-bars text-xl"></i>
+
+</button>
+  <!-- Sidebar -->
+
+<aside
+id="sidebar"
+class="fixed lg:static top-0 left-0 z-40 w-72 h-screen bg-slate-900 text-white p-6 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 flex flex-col">
+
+
+    <!-- Logo -->
+
+    <div class="flex items-center gap-4 mb-10">
+
+      <div
+      class="w-14 h-14 bg-orange-500 rounded-2xl flex items-center justify-center">
+
+        <i class="fa-solid fa-store text-2xl"></i>
+
+      </div>
+
+      <div>
+
+        <h1 class="text-3xl font-bold text-orange-400">
+          SuperMart
+        </h1>
+
+        <p class="text-slate-400 text-sm">
+          Inventory System
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- Navigation -->
+
+    <nav class="flex flex-col gap-3">
+
+      <a
+      href="index.html"
+      class="hover:bg-slate-800 px-5 py-3 rounded-xl transition">
+
+        <i class="fa-solid fa-chart-line mr-2"></i>
+        Dashboard
+
+      </a>
+
+      <a
+      href="billing.html"
+      class="hover:bg-slate-800 px-5 py-3 rounded-xl transition">
+
+        <i class="fa-solid fa-cash-register mr-2"></i>
+        Billing Counter
+
+      </a>
+
+      <a
+      href="products.html"
+      class="hover:bg-slate-800 px-5 py-3 rounded-xl transition">
+
+        <i class="fa-solid fa-boxes-stacked mr-2"></i>
+        Products
+
+      </a>
+
+      <a
+      href="customers.html"
+      class="hover:bg-slate-800 px-5 py-3 rounded-xl transition">
+
+        <i class="fa-solid fa-users mr-2"></i>
+        Customers
+
+      </a>
+
+      <a
+      href="suppliers.html"
+      class="hover:bg-slate-800 px-5 py-3 rounded-xl transition">
+
+        <i class="fa-solid fa-truck mr-2"></i>
+        Suppliers
+
+      </a>
+
+      <a
+      href="invoices.html"
+      class="hover:bg-slate-800 px-5 py-3 rounded-xl transition">
+
+        <i class="fa-solid fa-file-invoice mr-2"></i>
+        Invoices
+
+      </a>
+
+      <a
+      href="reports.html"
+      class="bg-orange-500 px-5 py-3 rounded-xl font-semibold">
+
+        <i class="fa-solid fa-chart-pie mr-2"></i>
+        Reports
+
+      </a>
+
+      <a
+      href="settings.html"
+      class="hover:bg-slate-800 px-5 py-3 rounded-xl transition">
+
+        <i class="fa-solid fa-gear mr-2"></i>
+        Settings
+
+      </a>
+
+    </nav>
+
+    <!-- Profile -->
+
+    <div
+    class="bg-slate-800 p-5 rounded-2xl mt-auto">
+
+      <div class="flex items-center gap-4">
+
+        <div
+        class="w-14 h-14 rounded-full bg-orange-500 flex items-center justify-center text-2xl">
+
+          👨
+
+        </div>
+
+        <div>
+
+          <h2 class="font-bold">
+            Admin
+          </h2>
+
+          <p class="text-slate-400 text-sm">
+            Store Manager
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+<!-- Close Button -->
+
+<div class="flex justify-end lg:hidden mb-5">
+
+  <button
+  onclick="toggleSidebar()"
+  class="text-white text-3xl">
+
+    <i class="fa-solid fa-xmark"></i>
+
+  </button>
+
+</div>
+  </aside>
+<!-- Overlay -->
+
+<div
+id="overlay"
+onclick="toggleSidebar()"
+class="fixed inset-0 bg-black/50 z-30 hidden lg:hidden">
+
+</div>
+  <!-- Main Content -->
+
+  <main class="flex-1 p-4 sm:p-6 lg:p-10 overflow-hidden lg:ml-0">
+
+    <!-- Header -->
+<button
+onclick="toggleDarkMode()"
+class="bg-slate-800 text-white px-5 py-3 rounded-2xl font-semibold">
+
+  🌙 Dark Mode
+
+</button>
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 mb-10 mt-20 lg:mt-0">
+
+      <div>
+
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-800">
+          Reports & Analytics
+        </h1>
+
+        <p class="text-slate-500 mt-2">
+          Sales performance and inventory insights
+        </p>
+
+      </div>
+
+      <!-- Buttons -->
+
+      <div class="flex flex-wrap items-center gap-4">
+
+        <!-- Notifications -->
+
+        <button
+        onclick="showNotifications()"
+        class="bg-white w-14 h-14 rounded-2xl shadow hover:bg-slate-50 transition flex items-center justify-center">
+
+          <i class="fa-solid fa-bell text-slate-700 text-lg"></i>
+
+        </button>
+
+        <!-- Export -->
+
+        <button
+        onclick="downloadReport()"
+        class="bg-green-500 hover:bg-green-600 text-white px-6 h-14 rounded-2xl font-semibold shadow transition flex items-center gap-3">
+
+          <i class="fa-solid fa-download"></i>
+
+          <span>
+            Export Report
+          </span>
+
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- Statistics Cards -->
+
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+
+      <!-- Revenue -->
+
+      <div class="bg-white p-6 rounded-3xl shadow">
+
+        <div class="flex items-center justify-between">
+
+          <div>
+
+            <p class="text-slate-500">
+              Total Revenue
+            </p>
+
+            <h1 class="text-4xl font-bold text-green-600 mt-3">
+              ₹2,45,000
+            </h1>
+
+            <p class="text-green-500 mt-2">
+              +15% This Month
+            </p>
+
+          </div>
+
+          <div
+          class="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center">
+
+            <i class="fa-solid fa-wallet text-green-600 text-2xl"></i>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Orders -->
+
+      <div class="bg-white p-6 rounded-3xl shadow">
+
+        <div class="flex items-center justify-between">
+
+          <div>
+
+            <p class="text-slate-500">
+              Orders
+            </p>
+
+            <h1 class="text-4xl font-bold text-blue-600 mt-3">
+              1,280
+            </h1>
+
+            <p class="text-blue-500 mt-2">
+              120 New Orders
+            </p>
+
+          </div>
+
+          <div
+          class="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center">
+
+            <i class="fa-solid fa-cart-shopping text-blue-600 text-2xl"></i>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Customers -->
+
+      <div class="bg-white p-6 rounded-3xl shadow">
+
+        <div class="flex items-center justify-between">
+
+          <div>
+
+            <p class="text-slate-500">
+              Customers
+            </p>
+
+            <h1 class="text-4xl font-bold text-purple-600 mt-3">
+              845
+            </h1>
+
+            <p class="text-purple-500 mt-2">
+              +30 This Week
+            </p>
+
+          </div>
+
+          <div
+          class="w-16 h-16 bg-purple-100 rounded-2xl flex items-center justify-center">
+
+            <i class="fa-solid fa-users text-purple-600 text-2xl"></i>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Low Stock -->
+
+      <div class="bg-white p-6 rounded-3xl shadow">
+
+        <div class="flex items-center justify-between">
+
+          <div>
+
+            <p class="text-slate-500">
+              Low Stock
+            </p>
+
+            <h1 class="text-4xl font-bold text-red-500 mt-3">
+              12
+            </h1>
+
+            <p class="text-red-500 mt-2">
+              Needs Refill
+            </p>
+
+          </div>
+
+          <div
+          class="w-16 h-16 bg-red-100 rounded-2xl flex items-center justify-center">
+
+            <i class="fa-solid fa-triangle-exclamation text-red-500 text-2xl"></i>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Charts -->
+
+    <div class="grid grid-cols-1 xl:grid-cols-2 gap-6 mt-10">
+
+      <!-- Sales Chart -->
+
+      <div class="bg-white p-6 rounded-3xl shadow">
+
+        <div class="flex items-center justify-between mb-6">
+
+          <div>
+
+            <h2 class="text-2xl font-bold">
+              Monthly Sales
+            </h2>
+
+            <p class="text-slate-500">
+              Revenue overview
+            </p>
+
+          </div>
+
+          <select class="border p-3 rounded-xl">
+
+            <option>2026</option>
+            <option>2025</option>
+
+          </select>
+
+        </div>
+
+        <canvas id="salesChart"></canvas>
+
+      </div>
+
+      <!-- Product Category -->
+
+      <div class="bg-white p-6 rounded-3xl shadow">
+
+        <div class="mb-6">
+
+          <h2 class="text-2xl font-bold">
+            Product Categories
+          </h2>
+
+          <p class="text-slate-500">
+            Product distribution
+          </p>
+
+        </div>
+
+        <canvas id="categoryChart"></canvas>
+
+      </div>
+
+    </div>
+
+    <!-- Top Selling Products -->
+
+    <div class="bg-white p-6 rounded-3xl shadow mt-10">
+
+      <div class="mb-6">
+
+        <h2 class="text-2xl font-bold">
+          Top Selling Products
+        </h2>
+
+        <p class="text-slate-500">
+          Best performing products
+        </p>
+
+      </div>
+
+      <!-- Table -->
+
+      <div class="overflow-x-auto">
+
+        <table class="w-full min-w-[700px]">
+
+          <thead>
+
+            <tr class="bg-slate-100 text-slate-700">
+
+              <th class="p-4 text-left">Product</th>
+              <th class="p-4 text-left">Category</th>
+              <th class="p-4 text-center">Sales</th>
+              <th class="p-4 text-center">Revenue</th>
+              <th class="p-4 text-center">Stock</th>
+
+            </tr>
+
+          </thead>
+
+          <tbody>
+
+            <tr class="border-b hover:bg-slate-50">
+
+              <td class="p-4 font-semibold">
+                Laptop
+              </td>
+
+              <td>
+                Electronics
+              </td>
+
+              <td class="text-center">
+                120
+              </td>
+
+              <td class="text-center font-bold text-green-600">
+                ₹12,00,000
+              </td>
+
+              <td class="text-center">
+                15
+              </td>
+
+            </tr>
+
+            <tr class="border-b hover:bg-slate-50">
+
+              <td class="p-4 font-semibold">
+                Smartphone
+              </td>
+
+              <td>
+                Electronics
+              </td>
+
+              <td class="text-center">
+                240
+              </td>
+
+              <td class="text-center font-bold text-green-600">
+                ₹18,00,000
+              </td>
+
+              <td class="text-center">
+                25
+              </td>
+
+            </tr>
+
+            <tr class="border-b hover:bg-slate-50">
+
+              <td class="p-4 font-semibold">
+                Smart Watch
+              </td>
+
+              <td>
+                Wearables
+              </td>
+
+              <td class="text-center">
+                80
+              </td>
+
+              <td class="text-center font-bold text-green-600">
+                ₹4,50,000
+              </td>
+
+              <td class="text-center">
+                10
+              </td>
+
+            </tr>
+
+            <tr class="hover:bg-slate-50">
+
+              <td class="p-4 font-semibold">
+                Printer
+              </td>
+
+              <td>
+                Office
+              </td>
+
+              <td class="text-center">
+                40
+              </td>
+
+              <td class="text-center font-bold text-green-600">
+                ₹1,80,000
+              </td>
+
+              <td class="text-center text-red-500 font-bold">
+                3
+              </td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  </main>
+
+</div>
+
+<!-- Notification Modal -->
+
+<div
+id="notificationModal"
+class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-5">
+
+  <div class="bg-white w-full max-w-md rounded-3xl shadow-xl p-6">
+
+    <div class="flex items-center justify-between mb-5">
+
+      <h1 class="text-2xl font-bold">
+        Notifications
+      </h1>
+
+      <button
+      onclick="closeNotifications()"
+      class="text-red-500 text-2xl">
+
+        <i class="fa-solid fa-xmark"></i>
+
+      </button>
+
+    </div>
+
+    <div class="space-y-4">
+
+      <div class="bg-slate-100 p-4 rounded-2xl">
+
+        <h2 class="font-semibold">
+          Monthly Report Generated
+        </h2>
+
+        <p class="text-slate-500 text-sm mt-1">
+          Sales report exported successfully.
+        </p>
+
+      </div>
+
+      <div class="bg-slate-100 p-4 rounded-2xl">
+
+        <h2 class="font-semibold">
+          Low Stock Alert
+        </h2>
+
+        <p class="text-slate-500 text-sm mt-1">
+          Printer stock is below minimum level.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- Scripts -->
+
+<script>
+function toggleDarkMode() {
+
+  document.documentElement.classList.toggle("dark");
+
+  // Save Theme
+
+  if (
+    document.documentElement.classList.contains("dark")
+  ) {
+
+    localStorage.setItem("theme", "dark");
+
+  } else {
+
+    localStorage.setItem("theme", "light");
+
+  }
+
+}
+
+// Load Saved Theme
+
+if (localStorage.getItem("theme") === "dark") {
+
+  document.documentElement.classList.add("dark");
+
+}
+/* Notification */
+
+function showNotifications() {
+
+  document
+  .getElementById("notificationModal")
+  .classList.remove("hidden");
+
+  document
+  .getElementById("notificationModal")
+  .classList.add("flex");
+}
+
+function closeNotifications() {
+
+  document
+  .getElementById("notificationModal")
+  .classList.add("hidden");
+
+  document
+  .getElementById("notificationModal")
+  .classList.remove("flex");
+}
+
+/* Export */
+
+function downloadReport() {
+
+  alert("Report Downloaded Successfully!");
+}
+
+/* Sales Chart */
+
+const salesChart =
+document.getElementById("salesChart");
+
+new Chart(salesChart, {
+
+  type: "line",
+
+  data: {
+
+    labels: [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun"
+    ],
+
+    datasets: [{
+
+      label: "Sales",
+
+      data: [
+        12000,
+        18000,
+        22000,
+        28000,
+        35000,
+        50000
+      ],
+
+      borderColor: "#f97316",
+
+      backgroundColor: "rgba(249,115,22,0.2)",
+
+      fill: true,
+
+      tension: 0.4
+
+    }]
+
+  },
+
+  options: {
+
+    responsive: true
+
+  }
+
+});
+
+/* Category Chart */
+
+const categoryChart =
+document.getElementById("categoryChart");
+
+new Chart(categoryChart, {
+
+  type: "doughnut",
+
+  data: {
+
+    labels: [
+      "Electronics",
+      "Accessories",
+      "Office",
+      "Wearables"
+    ],
+
+    datasets: [{
+
+      data: [
+        45,
+        25,
+        15,
+        15
+      ],
+
+      backgroundColor: [
+        "#3b82f6",
+        "#f97316",
+        "#10b981",
+        "#8b5cf6"
+      ]
+
+    }]
+
+  },
+
+  options: {
+
+    responsive: true
+
+  }
+
+});
+
+// Toggle Sidebar
+
+function toggleSidebar() {
+
+  const sidebar =
+  document.getElementById("sidebar");
+
+  const overlay =
+  document.getElementById("overlay");
+
+  sidebar.classList.toggle("-translate-x-full");
+
+  overlay.classList.toggle("hidden");
+
+}
+</script>
+
+</body>
+</html>

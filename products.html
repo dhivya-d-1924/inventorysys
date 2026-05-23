@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Products Management</title>
+
+  <!-- Tailwind CSS -->
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome -->
+
+  <link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <!-- Barcode Library -->
+<script src="https://unpkg.com/html5-qrcode"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
+<script>
+
+tailwind.config = {
+
+  darkMode: 'class'
+
+}
+
+</script>
+</head>
+
+<body class="bg-slate-100 dark:bg-slate-900 transition duration-300">
+
+<div class="flex min-h-screen relative">
+<!-- Mobile Menu Button -->
+
+<button
+id="menuBtn"
+onclick="toggleSidebar()"
+class="lg:hidden fixed top-5 left-5 z-50 bg-orange-500 text-white w-14 h-14 rounded-2xl shadow-xl">
+
+  <i class="fa-solid fa-bars text-xl"></i>
+
+</button>
+  <!-- Sidebar -->
+
+<aside
+id="sidebar"
+class="fixed lg:static top-0 left-0 z-40 w-72 h-screen bg-slate-900 text-white p-6 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 flex flex-col">
+
+
+    <!-- Logo -->
+
+    <div class="flex items-center gap-4 mb-10">
+
+      <div
+      class="w-14 h-14 bg-orange-500 rounded-2xl flex items-center justify-center">
+
+        <i class="fa-solid fa-store text-2xl"></i>
+
+      </div>
+
+      <div>
+
+        <h1 class="text-3xl font-bold text-orange-400">
+          SuperMart
+        </h1>
+
+        <p class="text-slate-400 text-sm">
+          Inventory System
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- Navigation -->
+
+    <nav class="flex flex-col gap-3">
+
+      <a
+      href="index.html"
+      class="hover:bg-slate-800 px-5 py-3 rounded-xl transition">
+
+        <i class="fa-solid fa-chart-line mr-2"></i>
+        Dashboard
+
+      </a>
+
+      <a
+      href="billing.html"
+      class="hover:bg-slate-800 px-5 py-3 rounded-xl transition">
+
+        <i class="fa-solid fa-cash-register mr-2"></i>
+        Billing Counter
+
+      </a>
+
+      <a
+      href="products.html"
+      class="bg-orange-500 px-5 py-3 rounded-xl font-semibold">
+
+        <i class="fa-solid fa-boxes-stacked mr-2"></i>
+        Products
+
+      </a>
+
+      <a
+      href="customers.html"
+      class="hover:bg-slate-800 px-5 py-3 rounded-xl transition">
+
+        <i class="fa-solid fa-users mr-2"></i>
+        Customers
+
+      </a>
+
+      <a
+      href="suppliers.html"
+      class="hover:bg-slate-800 px-5 py-3 rounded-xl transition">
+
+        <i class="fa-solid fa-truck mr-2"></i>
+        Suppliers
+
+      </a>
+
+      <a
+      href="invoices.html"
+      class="hover:bg-slate-800 px-5 py-3 rounded-xl transition">
+
+        <i class="fa-solid fa-file-invoice mr-2"></i>
+        Invoices
+
+      </a>
+
+      <a
+      href="reports.html"
+      class="hover:bg-slate-800 px-5 py-3 rounded-xl transition">
+
+        <i class="fa-solid fa-chart-pie mr-2"></i>
+        Reports
+
+      </a>
+
+      <a
+      href="settings.html"
+      class="hover:bg-slate-800 px-5 py-3 rounded-xl transition">
+
+        <i class="fa-solid fa-gear mr-2"></i>
+        Settings
+
+      </a>
+
+    </nav>
+
+    <!-- Profile -->
+
+    <div
+    class="bg-slate-800 p-5 rounded-2xl mt-auto">
+
+      <div class="flex items-center gap-4">
+
+        <div
+        class="w-14 h-14 rounded-full bg-orange-500 flex items-center justify-center text-2xl">
+
+          👨
+
+        </div>
+
+        <div>
+
+          <h2 class="font-bold">
+            Admin
+          </h2>
+
+          <p class="text-slate-400 text-sm">
+            Store Manager
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+<!-- Close Button -->
+
+<div class="flex justify-end lg:hidden mb-5">
+
+  <button
+  onclick="toggleSidebar()"
+  class="text-white text-3xl">
+
+    <i class="fa-solid fa-xmark"></i>
+
+  </button>
+
+</div>
+  </aside>
+<!-- Overlay -->
+
+<div
+id="overlay"
+onclick="toggleSidebar()"
+class="fixed inset-0 bg-black/50 z-30 hidden lg:hidden">
+
+</div>
+  <!-- Main Content -->
+
+  <main class="flex-1 p-4 sm:p-6 lg:p-10 overflow-hidden lg:ml-0">
+
+    <!-- Header -->
+<button
+onclick="toggleDarkMode()"
+class="bg-slate-800 text-white px-5 py-3 rounded-2xl font-semibold">
+
+  🌙 Dark Mode
+
+</button>
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 mb-10 mt-20 lg:mt-0">
+
+      <div>
+
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-800">
+          Products
+        </h1>
+
+        <p class="text-slate-500 mt-2">
+          Inventory Product Management System
+        </p>
+
+      </div>
+
+      <div>
+
+        <button
+        onclick="openModal()"
+        class="bg-blue-500 hover:bg-blue-600 text-white px-8 py-4 rounded-2xl text-lg font-semibold shadow transition">
+
+          <i class="fa-solid fa-plus mr-2"></i>
+          Add Product
+
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- Dashboard Cards -->
+
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 mb-8">
+
+      <!-- Total Products -->
+
+      <div class="bg-white p-6 rounded-3xl shadow">
+
+        <div class="flex items-center justify-between">
+
+          <div>
+
+            <h2 class="text-slate-500 text-lg">
+              Total Products
+            </h2>
+
+            <h1
+            id="totalProducts"
+            class="text-4xl font-bold mt-3 text-blue-600">
+
+              0
+
+            </h1>
+
+          </div>
+
+          <div
+          class="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center">
+
+            <i class="fa-solid fa-box text-blue-500 text-2xl"></i>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Total Stock -->
+
+      <div class="bg-white p-6 rounded-3xl shadow">
+
+        <div class="flex items-center justify-between">
+
+          <div>
+
+            <h2 class="text-slate-500 text-lg">
+              Total Stock
+            </h2>
+
+            <h1
+            id="totalStock"
+            class="text-4xl font-bold mt-3 text-green-600">
+
+              0
+
+            </h1>
+
+          </div>
+
+          <div
+          class="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center">
+
+            <i class="fa-solid fa-layer-group text-green-500 text-2xl"></i>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Low Stock -->
+
+      <div class="bg-white p-6 rounded-3xl shadow">
+
+        <div class="flex items-center justify-between">
+
+          <div>
+
+            <h2 class="text-slate-500 text-lg">
+              Low Stock
+            </h2>
+
+            <h1
+            id="lowStock"
+            class="text-4xl font-bold mt-3 text-red-500">
+
+              0
+
+            </h1>
+
+          </div>
+
+          <div
+          class="w-16 h-16 bg-red-100 rounded-2xl flex items-center justify-center">
+
+            <i class="fa-solid fa-triangle-exclamation text-red-500 text-2xl"></i>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Categories -->
+
+      <div class="bg-white p-6 rounded-3xl shadow">
+
+        <div class="flex items-center justify-between">
+
+          <div>
+
+            <h2 class="text-slate-500 text-lg">
+              Categories
+            </h2>
+
+            <h1
+            id="categories"
+            class="text-4xl font-bold mt-3 text-purple-600">
+
+              0
+
+            </h1>
+
+          </div>
+
+          <div
+          class="w-16 h-16 bg-purple-100 rounded-2xl flex items-center justify-center">
+
+            <i class="fa-solid fa-tags text-purple-500 text-2xl"></i>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Product Section -->
+
+    <div class="bg-white p-6 rounded-3xl shadow">
+
+      <!-- Search & Filter -->
+
+      <div class="flex flex-col lg:flex-row gap-4 mb-6">
+
+        <div class="relative flex-1">
+
+          <i class="fa-solid fa-search absolute left-4 top-5 text-slate-400"></i>
+
+          <input
+          type="text"
+          id="search"
+          placeholder="Search Product..."
+          class="border border-slate-200 p-4 pl-12 rounded-2xl w-full outline-none focus:ring-2 focus:ring-blue-400"
+          onkeyup="searchProducts()">
+
+        </div>
+
+        <select
+        id="filter"
+        onchange="filterProducts()"
+        class="border border-slate-200 p-4 rounded-2xl outline-none focus:ring-2 focus:ring-blue-400">
+
+          <option value="all">All Products</option>
+          <option value="low">Low Stock</option>
+          <option value="high">High Stock</option>
+
+        </select>
+
+      </div>
+
+      <!-- Products Table -->
+
+      <div class="overflow-x-auto">
+
+        <table class="w-full min-w-[1200px]">
+
+          <thead>
+
+            <tr class="bg-slate-100 text-slate-700">
+
+              <th class="p-4 text-left">Image</th>
+              <th class="p-4 text-left">Name</th>
+              <th class="p-4">Category</th>
+              <th class="p-4">Price</th>
+              <th class="p-4">Stock</th>
+              <th class="p-4">Barcode</th>
+              <th class="p-4">Status</th>
+              <th class="p-4">Action</th>
+
+            </tr>
+
+          </thead>
+
+          <tbody id="productTable"></tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  </main>
+
+</div>
+
+<!-- Add Product Modal -->
+
+<div
+id="productModal"
+class="fixed inset-0 bg-black/60 hidden items-center justify-center z-50 p-5">
+
+  <div class="bg-white p-8 rounded-3xl w-full max-w-xl">
+
+    <div class="flex items-center justify-between mb-6">
+
+      <h1 class="text-3xl font-bold">
+        Add Product
+      </h1>
+
+      <button
+      onclick="closeModal()"
+      class="text-red-500 text-2xl">
+
+        <i class="fa-solid fa-xmark"></i>
+
+      </button>
+
+    </div>
+
+    <div class="space-y-4">
+
+      <input
+      type="text"
+      id="productName"
+      placeholder="Product Name"
+      class="border border-slate-200 p-4 rounded-2xl w-full">
+
+      <input
+      type="text"
+      id="productCategory"
+      placeholder="Category"
+      class="border border-slate-200 p-4 rounded-2xl w-full">
+
+      <input
+      type="number"
+      id="productPrice"
+      placeholder="Price"
+      class="border border-slate-200 p-4 rounded-2xl w-full">
+
+      <input
+      type="number"
+      id="productStock"
+      placeholder="Stock"
+      class="border border-slate-200 p-4 rounded-2xl w-full">
+
+      <input
+      type="text"
+      id="productImage"
+      placeholder="Emoji/Icon"
+      class="border border-slate-200 p-4 rounded-2xl w-full">
+
+    </div>
+
+    <div class="flex gap-4 mt-6">
+
+      <button
+      onclick="addProduct()"
+      class="bg-green-500 hover:bg-green-600 text-white px-6 py-4 rounded-2xl w-full font-semibold">
+
+        Save Product
+
+      </button>
+
+      <button
+      onclick="closeModal()"
+      class="bg-red-500 hover:bg-red-600 text-white px-6 py-4 rounded-2xl w-full font-semibold">
+
+        Cancel
+
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+function toggleDarkMode() {
+
+  document.documentElement.classList.toggle("dark");
+
+  // Save Theme
+
+  if (
+    document.documentElement.classList.contains("dark")
+  ) {
+
+    localStorage.setItem("theme", "dark");
+
+  } else {
+
+    localStorage.setItem("theme", "light");
+
+  }
+
+}
+
+// Load Saved Theme
+
+if (localStorage.getItem("theme") === "dark") {
+
+  document.documentElement.classList.add("dark");
+
+}
+let products = [
+
+  {
+    id: 1001,
+    barcode: "890123450001",
+    image: "💻",
+    name: "Laptop",
+    category: "Electronics",
+    price: 55000,
+    stock: 12
+  },
+
+  {
+    id: 1002,
+    barcode: "890123450002",
+    image: "📱",
+    name: "Smartphone",
+    category: "Electronics",
+    price: 25000,
+    stock: 20
+  },
+
+  {
+    id: 1003,
+    barcode: "890123450003",
+    image: "🎧",
+    name: "Headphones",
+    category: "Accessories",
+    price: 3000,
+    stock: 8
+  },
+
+  {
+    id: 1004,
+    barcode: "890123450004",
+    image: "⌨️",
+    name: "Keyboard",
+    category: "Accessories",
+    price: 1500,
+    stock: 30
+  },
+
+  {
+    id: 1005,
+    barcode: "890123450005",
+    image: "🖱️",
+    name: "Mouse",
+    category: "Accessories",
+    price: 900,
+    stock: 50
+  },
+
+  {
+    id: 1006,
+    barcode: "890123450006",
+    image: "🖥️",
+    name: "Monitor",
+    category: "Electronics",
+    price: 12000,
+    stock: 6
+  },
+
+  {
+    id: 1007,
+    barcode: "890123450007",
+    image: "🖨️",
+    name: "Printer",
+    category: "Office",
+    price: 8500,
+    stock: 4
+  },
+
+  {
+    id: 1008,
+    barcode: "890123450008",
+    image: "📷",
+    name: "Camera",
+    category: "Electronics",
+    price: 45000,
+    stock: 7
+  },
+
+  {
+    id: 1009,
+    barcode: "890123450009",
+    image: "⌚",
+    name: "Smart Watch",
+    category: "Wearables",
+    price: 9000,
+    stock: 15
+  },
+
+  {
+    id: 1010,
+    barcode: "890123450010",
+    image: "📺",
+    name: "Television",
+    category: "Electronics",
+    price: 65000,
+    stock: 3
+  }
+
+];
+
+function renderProducts(data = products) {
+
+  const table =
+  document.getElementById("productTable");
+
+  table.innerHTML = "";
+
+  data.forEach(product => {
+
+    const status =
+    product.stock <= 5
+    ? "Low Stock"
+    : "Available";
+
+    const statusColor =
+    product.stock <= 5
+    ? "bg-red-100 text-red-600"
+    : "bg-green-100 text-green-600";
+
+    table.innerHTML += `
+
+      <tr class="border-b hover:bg-slate-50 transition">
+
+        <td class="p-4 text-4xl text-center">
+          ${product.image}
+        </td>
+
+        <td class="p-4 font-semibold">
+          ${product.name}
+        </td>
+
+        <td class="text-center">
+          ${product.category}
+        </td>
+
+        <td class="text-center font-bold text-blue-600">
+          ₹${product.price}
+        </td>
+
+        <td class="text-center font-semibold">
+          ${product.stock}
+        </td>
+
+        <td class="text-center">
+
+          <div class="flex flex-col items-center">
+                <svg id="barcode-${product.id}"></svg>
+
+              <p class="text-xs text-slate-500 mt-2">
+                ${product.barcode}
+              </p>
+
+          </div>
+
+        </td>
+
+        <td class="text-center">
+
+          <span class="${statusColor} px-4 py-2 rounded-full text-sm font-semibold">
+
+            ${status}
+
+          </span>
+
+        </td>
+
+        <td class="text-center">
+
+          <div class="flex flex-col gap-2 items-center">
+
+            <button
+            onclick="downloadBarcode(${product.id})"
+            class="bg-purple-500 hover:bg-purple-600 text-white px-4 py-2 rounded-xl w-28 transition">
+
+              Download
+
+            </button>
+
+            <button
+            onclick="deleteProduct(${product.id})"
+            class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-xl w-28 transition">
+
+              Delete
+
+            </button>
+
+          </div>
+
+        </td>
+
+      </tr>
+
+    `;
+  });
+
+  generateBarcodes();
+
+  updateDashboard();
+}
+
+function generateBarcodes() {
+
+  products.forEach(product => {
+
+    JsBarcode(
+
+      `#barcode-${product.id}`,
+
+      product.barcode,
+
+      {
+        format: "CODE128",
+        width: 2,
+        height: 50,
+        displayValue: true
+      }
+
+    );
+
+  });
+
+}
+
+function downloadBarcode(id) {
+
+  const svg =
+  document.getElementById(`barcode-${id}`);
+
+  const serializer =
+  new XMLSerializer();
+
+  const source =
+  serializer.serializeToString(svg);
+
+  const blob =
+  new Blob([source], {
+    type: "image/svg+xml;charset=utf-8"
+  });
+
+  const url =
+  URL.createObjectURL(blob);
+
+  const link =
+  document.createElement("a");
+
+  link.href = url;
+
+  link.download = `barcode-${id}.svg`;
+
+  link.click();
+}
+
+function updateDashboard() {
+
+  document.getElementById("totalProducts").innerText =
+  products.length;
+
+  const totalStock =
+  products.reduce((sum, product) =>
+    sum + product.stock, 0);
+
+  document.getElementById("totalStock").innerText =
+  totalStock;
+
+  const lowStock =
+  products.filter(product =>
+    product.stock <= 5
+  );
+
+  document.getElementById("lowStock").innerText =
+  lowStock.length;
+
+  const categories =
+  [...new Set(
+    products.map(product => product.category)
+  )];
+
+  document.getElementById("categories").innerText =
+  categories.length;
+}
+
+function searchProducts() {
+
+  const keyword =
+  document.getElementById("search")
+  .value
+  .toLowerCase();
+
+  const filtered =
+  products.filter(product =>
+    product.name.toLowerCase().includes(keyword)
+  );
+
+  renderProducts(filtered);
+}
+
+function filterProducts() {
+
+  const value =
+  document.getElementById("filter").value;
+
+  if (value === "low") {
+
+    renderProducts(
+      products.filter(product =>
+        product.stock <= 5
+      )
+    );
+
+  } else if (value === "high") {
+
+    renderProducts(
+      products.filter(product =>
+        product.stock > 5
+      )
+    );
+
+  } else {
+
+    renderProducts(products);
+  }
+}
+
+function openModal() {
+
+  document
+  .getElementById("productModal")
+  .classList.remove("hidden");
+
+  document
+  .getElementById("productModal")
+  .classList.add("flex");
+}
+
+function closeModal() {
+
+  document
+  .getElementById("productModal")
+  .classList.add("hidden");
+
+  document
+  .getElementById("productModal")
+  .classList.remove("flex");
+}
+
+function addProduct() {
+
+  const name =
+  document.getElementById("productName").value;
+
+  const category =
+  document.getElementById("productCategory").value;
+
+  const price =
+  document.getElementById("productPrice").value;
+
+  const stock =
+  document.getElementById("productStock").value;
+
+  const image =
+  document.getElementById("productImage").value;
+
+  if (!name || !category || !price || !stock || !image) {
+
+    alert("Please fill all fields");
+
+    return;
+  }
+
+  products.push({
+
+    id: Date.now(),
+
+    image,
+
+    name,
+
+    category,
+
+    price: Number(price),
+
+    stock: Number(stock)
+
+  });
+
+  renderProducts();
+
+  clearFields();
+
+  closeModal();
+}
+
+function clearFields() {
+
+  document.getElementById("productName").value = "";
+
+  document.getElementById("productCategory").value = "";
+
+  document.getElementById("productPrice").value = "";
+
+  document.getElementById("productStock").value = "";
+
+  document.getElementById("productImage").value = "";
+}
+
+function deleteProduct(id) {
+
+  products =
+  products.filter(product =>
+    product.id !== id
+  );
+
+  renderProducts();
+}
+
+renderProducts();
+
+// Toggle Sidebar
+
+function toggleSidebar() {
+
+  const sidebar =
+  document.getElementById("sidebar");
+
+  const overlay =
+  document.getElementById("overlay");
+
+  sidebar.classList.toggle("-translate-x-full");
+
+  overlay.classList.toggle("hidden");
+
+}
+</script>
+
+</body>
+</html>

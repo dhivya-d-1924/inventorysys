@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Advanced Billing System</title>
+
+  <!-- Tailwind CSS -->
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <!-- Font Awesome -->
+
+  <link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <!-- QR Scanner -->
+
+  <script src="https://unpkg.com/html5-qrcode"></script>
+
+  <!-- PDF -->
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
+
+  <script>
+
+tailwind.config = {
+
+  darkMode: 'class'
+
+}
+</script>
+</head>
+
+<body class="bg-slate-100 dark:bg-slate-900 transition duration-300"></body>
+<div class="flex min-h-screen relative">
+<!-- Mobile Menu Button -->
+
+<button
+id="menuBtn"
+onclick="toggleSidebar()"
+class="lg:hidden fixed top-5 left-5 z-50 bg-orange-500 text-white w-14 h-14 rounded-2xl shadow-xl">
+
+  <i class="fa-solid fa-bars text-xl"></i>
+
+</button>
+  <!-- Sidebar -->
+
+<aside
+id="sidebar"
+class="fixed lg:static top-0 left-0 z-40 w-72 h-screen bg-slate-900 text-white p-6 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 flex flex-col">
+
+
+    <!-- Logo -->
+
+    <div class="flex items-center gap-4 mb-10">
+
+      <div
+      class="w-14 h-14 bg-orange-500 rounded-2xl flex items-center justify-center">
+
+        <i class="fa-solid fa-store text-2xl"></i>
+
+      </div>
+
+      <div>
+
+        <h1 class="text-3xl font-bold text-orange-400">
+          SuperMart
+        </h1>
+
+        <p class="text-slate-400 text-sm">
+          Inventory System
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- Navigation -->
+
+    <nav class="flex flex-col gap-3">
+
+      <a
+      href="index.html"
+      class="hover:bg-slate-800 px-5 py-3 rounded-xl transition">
+
+        <i class="fa-solid fa-chart-line mr-2"></i>
+        Dashboard
+
+      </a>
+
+      <a
+      href="billing.html"
+      class="bg-orange-500 px-5 py-3 rounded-xl font-semibold">
+
+        <i class="fa-solid fa-cash-register mr-2"></i>
+        Billing Counter
+
+      </a>
+
+      <a
+      href="products.html"
+      class="hover:bg-slate-800 px-5 py-3 rounded-xl transition">
+
+        <i class="fa-solid fa-boxes-stacked mr-2"></i>
+        Products
+
+      </a>
+
+      <a
+      href="customers.html"
+      class="hover:bg-slate-800 px-5 py-3 rounded-xl transition">
+
+        <i class="fa-solid fa-users mr-2"></i>
+        Customers
+
+      </a>
+
+      <a
+      href="suppliers.html"
+      class="hover:bg-slate-800 px-5 py-3 rounded-xl transition">
+
+        <i class="fa-solid fa-truck mr-2"></i>
+        Suppliers
+
+      </a>
+
+      <a
+      href="invoices.html"
+      class="hover:bg-slate-800 px-5 py-3 rounded-xl transition">
+
+        <i class="fa-solid fa-file-invoice mr-2"></i>
+        Invoices
+
+      </a>
+
+      <a
+      href="reports.html"
+      class="hover:bg-slate-800 px-5 py-3 rounded-xl transition">
+
+        <i class="fa-solid fa-chart-pie mr-2"></i>
+        Reports
+
+      </a>
+
+      <a
+      href="settings.html"
+      class="hover:bg-slate-800 px-5 py-3 rounded-xl transition">
+
+        <i class="fa-solid fa-gear mr-2"></i>
+        Settings
+
+      </a>
+
+    </nav>
+
+    <!-- Profile -->
+
+    <div
+    class="bg-slate-800 p-5 rounded-2xl mt-auto">
+
+      <div class="flex items-center gap-4">
+
+        <div
+        class="w-14 h-14 rounded-full bg-orange-500 flex items-center justify-center text-2xl">
+
+          👨
+
+        </div>
+
+        <div>
+
+          <h2 class="font-bold">
+            Admin
+          </h2>
+
+          <p class="text-slate-400 text-sm">
+            Store Manager
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+<!-- Close Button -->
+
+<div class="flex justify-end lg:hidden mb-5">
+
+  <button
+  onclick="toggleSidebar()"
+  class="text-white text-3xl">
+
+    <i class="fa-solid fa-xmark"></i>
+
+  </button>
+
+</div>
+  </aside>
+<!-- Overlay -->
+
+<div
+id="overlay"
+onclick="toggleSidebar()"
+class="fixed inset-0 bg-black/50 z-30 hidden lg:hidden">
+
+</div>
+  <!-- Main Content -->
+
+ <main class="flex-1 p-4 sm:p-6 lg:p-10 overflow-hidden lg:ml-0">
+
+    <!-- Header -->
+
+ <button
+onclick="toggleDarkMode()"
+class="bg-slate-800 text-white px-5 py-3 rounded-2xl font-semibold">
+
+  🌙 Dark Mode
+
+</button>
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 mb-10 mt-20 lg:mt-0">
+
+      <div>
+
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-800">
+          Billing Counter
+        </h1>
+
+        <p class="text-slate-500 mt-2">
+          Real-Time Inventory Billing System
+        </p>
+
+      </div>
+
+      <!-- Sales Card -->
+
+      <div class="bg-white px-8 py-5 rounded-3xl shadow w-full xl:w-auto">
+
+        <h2 class="text-xl font-semibold text-slate-500">
+          Today's Sales
+        </h2>
+
+        <p class="text-4xl text-green-600 font-bold mt-2">
+          ₹<span id="todaySales">0</span>
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- Main Grid -->
+
+    <div class="grid grid-cols-1 xl:grid-cols-3 gap-8">
+
+      <!-- Product Section -->
+
+      <div class="xl:col-span-2">
+
+        <!-- Search -->
+
+        <div class="bg-white p-5 rounded-3xl shadow mb-6">
+
+          <div class="relative">
+
+            <i class="fa-solid fa-search absolute left-4 top-5 text-slate-400"></i>
+
+            <input
+            type="text"
+            id="search"
+            placeholder="Search Products..."
+            class="w-full border border-slate-200 pl-12 p-4 rounded-2xl outline-none focus:ring-2 focus:ring-orange-400"
+            onkeyup="searchProducts()">
+
+          </div>
+
+        </div>
+
+        <!-- Product Grid -->
+
+        <div
+        id="productList"
+        class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+
+        </div>
+
+      </div>
+
+      <!-- Cart Section -->
+
+     <div class="bg-white p-5 sm:p-6 rounded-3xl shadow h-fit xl:sticky xl:top-5">
+
+        <div class="flex items-center justify-between mb-6">
+
+          <h1 class="text-3xl font-bold">
+            Checkout
+          </h1>
+
+          <div
+          class="bg-orange-100 text-orange-500 px-4 py-2 rounded-xl font-bold">
+
+            <span id="cartCount">0</span> Items
+
+          </div>
+
+        </div>
+
+        <!-- Cart Items -->
+
+        <div
+        id="cartItems"
+        class="space-y-4 max-h-[350px] overflow-y-auto pr-2">
+
+        </div>
+
+        <!-- Empty Message -->
+
+        <div
+        id="emptyCart"
+        class="text-center py-10 text-slate-400">
+
+          <i class="fa-solid fa-cart-shopping text-3xl sm:text-4xl lg:text-5xl mb-4"></i>
+
+          <p class="text-lg">
+            Your cart is empty
+          </p>
+
+        </div>
+
+        <hr class="my-6">
+
+        <!-- Summary -->
+
+        <div class="space-y-4">
+
+          <div class="flex justify-between text-lg">
+
+            <span class="text-slate-600">
+              Subtotal
+            </span>
+
+            <span class="font-semibold">
+              ₹<span id="subtotal">0</span>
+            </span>
+
+          </div>
+
+          <div class="flex justify-between text-lg">
+
+            <span class="text-slate-600">
+              GST (18%)
+            </span>
+
+            <span class="font-semibold">
+              ₹<span id="gst">0</span>
+            </span>
+
+          </div>
+
+          <div class="flex justify-between text-lg">
+
+            <span class="text-slate-600">
+              Discount
+            </span>
+
+            <span class="font-semibold text-red-500">
+              - ₹<span id="discount">0</span>
+            </span>
+
+          </div>
+
+          <hr>
+
+          <div class="flex justify-between text-3xl font-bold text-green-600">
+
+            <span>Total</span>
+
+            <span>
+              ₹<span id="total">0</span>
+            </span>
+
+          </div>
+
+        </div>
+
+        <!-- Coupon -->
+
+        <div class="mt-6">
+
+          <input
+          type="text"
+          id="coupon"
+          placeholder="Enter Coupon Code"
+          class="w-full border border-slate-200 p-4 rounded-2xl outline-none focus:ring-2 focus:ring-yellow-400">
+
+          <button
+          onclick="applyCoupon()"
+          class="bg-yellow-500 hover:bg-yellow-600 text-white w-full py-3 sm:py-4 rounded-2xl mt-4 font-bold">
+
+            Apply Coupon
+
+          </button>
+
+        </div>
+
+        <!-- Action Buttons -->
+
+        <div class="space-y-4 mt-6">
+          <button
+          onclick="generateFullReport()"
+          class="bg-green-500 hover:bg-green-600 text-white w-full py-3 sm:py-4 rounded-2xl text-lg font-bold transition">
+
+            Generate Invoice & Customer Bill
+
+          </button>
+
+          <button
+          onclick="openScanner()"
+          class="bg-blue-500 hover:bg-blue-600 text-white w-full py-3 sm:py-4 rounded-2xl text-lg font-bold transition">
+
+            Open Barcode Scanner
+
+          </button>
+
+          <button
+          onclick="clearCart()"
+          class="bg-red-500 hover:bg-red-600 text-white w-full py-3 sm:py-4 rounded-2xl text-lg font-bold transition">
+
+            Clear Cart
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+</div>
+
+<!-- Scanner Modal -->
+
+<div
+id="scannerModal"
+class="fixed inset-0 bg-black/70 hidden items-center justify-center z-50 p-5">
+
+  <div class="bg-white p-5 sm:p-6 rounded-3xl w-full max-w-xl mx-auto">
+
+    <div class="flex items-center justify-between mb-5">
+
+      <h1 class="text-3xl font-bold">
+        Scan Barcode
+      </h1>
+
+      <button
+      onclick="closeScanner()"
+      class="text-red-500 text-2xl">
+
+        <i class="fa-solid fa-xmark"></i>
+
+      </button>
+
+    </div>
+
+    <div
+    id="reader"
+    class="rounded-2xl overflow-hidden">
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+function toggleDarkMode() {
+
+  document.documentElement.classList.toggle("dark");
+
+  // Save Theme
+
+  if (
+    document.documentElement.classList.contains("dark")
+  ) {
+
+    localStorage.setItem("theme", "dark");
+
+  } else {
+
+    localStorage.setItem("theme", "light");
+
+  }
+
+}
+
+// Load Saved Theme
+
+if (localStorage.getItem("theme") === "dark") {
+
+  document.documentElement.classList.add("dark");
+
+}
+
+let products = [
+
+  {
+    id: 1001,
+    barcode: "890123450001",
+    image: "💻",
+    name: "Laptop",
+    category: "Electronics",
+    price: 55000,
+    stock: 12
+  },
+
+  {
+    id: 1002,
+    barcode: "890123450002",
+    image: "📱",
+    name: "Smartphone",
+    category: "Electronics",
+    price: 25000,
+    stock: 20
+  },
+
+  {
+    id: 1003,
+    barcode: "890123450003",
+    image: "🎧",
+    name: "Headphones",
+    category: "Accessories",
+    price: 3000,
+    stock: 8
+  },
+
+  {
+    id: 1004,
+    barcode: "890123450004",
+    image: "⌨️",
+    name: "Keyboard",
+    category: "Accessories",
+    price: 1500,
+    stock: 30
+  },
+
+  {
+    id: 1005,
+    barcode: "890123450005",
+    image: "🖱️",
+    name: "Mouse",
+    category: "Accessories",
+    price: 900,
+    stock: 50
+  },
+
+  {
+    id: 1006,
+    barcode: "890123450006",
+    image: "🖥️",
+    name: "Monitor",
+    category: "Electronics",
+    price: 12000,
+    stock: 6
+  },
+
+  {
+    id: 1007,
+    barcode: "890123450007",
+    image: "🖨️",
+    name: "Printer",
+    category: "Office",
+    price: 8500,
+    stock: 4
+  },
+
+  {
+    id: 1008,
+    barcode: "890123450008",
+    image: "📷",
+    name: "Camera",
+    category: "Electronics",
+    price: 45000,
+    stock: 7
+  },
+
+  {
+    id: 1009,
+    barcode: "890123450009",
+    image: "⌚",
+    name: "Smart Watch",
+    category: "Wearables",
+    price: 9000,
+    stock: 15
+  },
+
+  {
+    id: 1010,
+    barcode: "890123450010",
+    image: "📺",
+    name: "Television",
+    category: "Electronics",
+    price: 65000,
+    stock: 3
+  }
+
+];
+let cart = [];
+
+let discountAmount = 0;
+
+function renderProducts(items = products) {
+
+  const productList =
+  document.getElementById("productList");
+
+  productList.innerHTML = "";
+
+  items.forEach(product => {
+
+    productList.innerHTML += `
+
+      <div class="bg-white p-6 rounded-3xl shadow hover:shadow-xl transition">
+
+        <div class="text-7xl text-center mb-5">
+          ${product.image}
+        </div>
+
+        <h2 class="text-2xl font-bold text-slate-800">
+          ${product.name}
+        </h2>
+
+        <p class="text-slate-500 mt-2">
+          Stock : ${product.stock}
+        </p>
+
+        <p class="text-3xl font-bold text-green-600 mt-4">
+          ₹${product.price}
+        </p>
+
+        <!-- Barcode -->
+
+        <div class="mt-5 text-center">
+
+          <svg id="barcode-${product.id}"></svg>
+
+          <p class="text-sm text-slate-500 mt-2">
+            ${product.barcode}
+          </p>
+
+        </div>
+
+        <button
+        onclick="addToCart(${product.id})"
+        class="bg-orange-500 hover:bg-orange-600 text-white w-full py-3 sm:py-4 rounded-2xl mt-6 font-bold">
+
+          Add To Cart
+
+        </button>
+
+      </div>
+
+    `;
+  });
+
+  generateBarcodes();
+}
+
+function generateBarcodes() {
+
+  products.forEach(product => {
+
+    JsBarcode(
+
+      `#barcode-${product.id}`,
+
+      product.barcode,
+
+      {
+        format: "CODE128",
+        lineColor: "#000",
+        width: 2,
+        height: 70,
+        displayValue: true,
+        fontSize: 16,
+        margin: 10
+      }
+
+    );
+
+  });
+
+}
+
+// Add To Cart
+
+function addToCart(id) {
+
+  const product =
+  products.find(item => item.id === id);
+
+  const existing =
+  cart.find(item => item.id === id);
+
+  if (existing) {
+
+    existing.quantity++;
+
+  } else {
+
+    cart.push({
+      ...product,
+      quantity: 1
+    });
+
+  }
+
+  renderCart();
+
+}
+
+// Render Cart
+
+function renderCart() {
+
+  const cartItems =
+  document.getElementById("cartItems");
+
+  const emptyCart =
+  document.getElementById("emptyCart");
+
+  cartItems.innerHTML = "";
+
+  let subtotal = 0;
+
+  if (cart.length === 0) {
+
+    emptyCart.style.display = "block";
+
+  } else {
+
+    emptyCart.style.display = "none";
+
+  }
+
+  cart.forEach(item => {
+
+    const itemTotal =
+    item.price * item.quantity;
+
+    subtotal += itemTotal;
+
+    cartItems.innerHTML += `
+
+      <div class="border border-slate-200 p-4 rounded-2xl">
+
+        <div class="flex justify-between items-start gap-4">
+
+          <div>
+
+            <h2 class="font-bold text-lg">
+              ${item.name}
+            </h2>
+
+            <p class="text-slate-500 mt-1">
+              ₹${item.price} × ${item.quantity}
+            </p>
+
+          </div>
+
+          <div class="text-right">
+
+            <h2 class="font-bold text-xl text-green-600">
+              ₹${itemTotal}
+            </h2>
+
+            <button
+            onclick="removeItem(${item.id})"
+            class="text-red-500 text-sm mt-2">
+
+              Remove
+
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    `;
+
+  });
+
+  const gst = subtotal * 0.18;
+
+  const total =
+  subtotal + gst - discountAmount;
+
+  document.getElementById("subtotal").innerText =
+  subtotal.toFixed(2);
+
+  document.getElementById("gst").innerText =
+  gst.toFixed(2);
+
+  document.getElementById("discount").innerText =
+  discountAmount.toFixed(2);
+
+  document.getElementById("total").innerText =
+  total.toFixed(2);
+
+  document.getElementById("todaySales").innerText =
+  total.toFixed(2);
+
+  document.getElementById("cartCount").innerText =
+  cart.length;
+
+}
+
+// Remove Item
+
+function removeItem(id) {
+
+  cart =
+  cart.filter(item => item.id !== id);
+
+  renderCart();
+
+}
+
+// Clear Cart
+
+function clearCart() {
+
+  cart = [];
+
+  discountAmount = 0;
+
+  renderCart();
+
+}
+
+// Search Products
+
+function searchProducts() {
+
+  const keyword =
+  document.getElementById("search")
+  .value
+  .toLowerCase();
+
+  const filtered =
+  products.filter(product =>
+    product.name.toLowerCase().includes(keyword)
+  );
+
+  renderProducts(filtered);
+
+}
+
+// Apply Coupon
+
+function applyCoupon() {
+
+  const coupon =
+  document.getElementById("coupon").value;
+
+  const subtotal =
+  Number(document.getElementById("subtotal").innerText);
+
+  if (coupon === "SAVE10") {
+
+    discountAmount = subtotal * 0.10;
+
+    alert("10% Discount Applied");
+
+  } else {
+
+    discountAmount = 0;
+
+    alert("Invalid Coupon");
+
+  }
+
+  renderCart();
+
+}
+
+// Generate Invoice
+
+async function generateFullReport() {
+
+  if (cart.length === 0) {
+
+    alert("Cart is Empty");
+
+    return;
+  }
+
+  // Customer Details
+
+  const customerName =
+  prompt("Enter Customer Name");
+
+  const customerPhone =
+  prompt("Enter Customer Phone");
+
+  const paymentMethod =
+  prompt("Enter Payment Method (Cash / UPI / Card)");
+
+  if (!customerName || !customerPhone || !paymentMethod) {
+
+    alert("Please Fill Customer Details");
+
+    return;
+  }
+
+  const { jsPDF } = window.jspdf;
+
+  const doc = new jsPDF();
+
+  // =========================
+  // HEADER
+  // =========================
+
+  doc.setFillColor(249, 115, 22);
+
+  doc.rect(0, 0, 220, 35, "F");
+
+  doc.setTextColor(255, 255, 255);
+
+  doc.setFontSize(28);
+
+  doc.text("SuperMart", 20, 20);
+
+  doc.setFontSize(12);
+
+  doc.text(
+    "Inventory Billing System",
+    20,
+    28
+  );
+
+  // =========================
+  // INVOICE INFO
+  // =========================
+
+  const invoiceId =
+  "INV" + Date.now();
+
+  const invoiceDate =
+  new Date().toLocaleDateString();
+
+  doc.setTextColor(0);
+
+  doc.setFontSize(14);
+
+  doc.text(
+    `Invoice ID : ${invoiceId}`,
+    20,
+    50
+  );
+
+  doc.text(
+    `Date : ${invoiceDate}`,
+    20,
+    60
+  );
+
+  // =========================
+  // CUSTOMER DETAILS
+  // =========================
+
+  doc.setFillColor(240, 240, 240);
+
+  doc.rect(20, 72, 170, 35, "F");
+
+  doc.setFontSize(16);
+
+  doc.text("Customer Details", 25, 84);
+
+  doc.setFontSize(12);
+
+  doc.text(
+    `Customer Name : ${customerName}`,
+    25,
+    94
+  );
+
+  doc.text(
+    `Phone Number : ${customerPhone}`,
+    25,
+    102
+  );
+
+  // =========================
+  // TABLE HEADER
+  // =========================
+
+  let y = 125;
+
+  doc.setFillColor(30, 41, 59);
+
+  doc.rect(20, y, 170, 12, "F");
+
+  doc.setTextColor(255, 255, 255);
+
+  doc.setFontSize(12);
+
+  doc.text("Product", 25, y + 8);
+
+  doc.text("Qty", 95, y + 8);
+
+  doc.text("Price", 120, y + 8);
+
+  doc.text("Total", 160, y + 8);
+
+  y += 18;
+
+  // =========================
+  // PRODUCT LIST
+  // =========================
+
+  doc.setTextColor(0);
+
+  let subtotal = 0;
+
+  cart.forEach(item => {
+
+    const total =
+    item.price * item.quantity;
+
+    subtotal += total;
+
+    doc.text(
+      item.name,
+      25,
+      y
+    );
+
+    doc.text(
+      item.quantity.toString(),
+      98,
+      y
+    );
+
+    doc.text(
+      `₹${item.price}`,
+      118,
+      y
+    );
+
+    doc.text(
+      `₹${total}`,
+      158,
+      y
+    );
+
+    y += 12;
+
+  });
+
+  // =========================
+  // BILL SUMMARY
+  // =========================
+
+  const gst =
+  subtotal * 0.18;
+
+  const grandTotal =
+  subtotal + gst - discountAmount;
+
+  y += 10;
+
+  doc.line(20, y, 190, y);
+
+  y += 15;
+
+  doc.setFontSize(13);
+
+  doc.text(
+    `Subtotal : ₹${subtotal.toFixed(2)}`,
+    130,
+    y
+  );
+
+  y += 10;
+
+  doc.text(
+    `GST (18%) : ₹${gst.toFixed(2)}`,
+    130,
+    y
+  );
+
+  y += 10;
+
+  doc.text(
+    `Discount : ₹${discountAmount.toFixed(2)}`,
+    130,
+    y
+  );
+
+  y += 10;
+
+  doc.text(
+    `Payment Method : ${paymentMethod}`,
+    20,
+    y
+  );
+
+  y += 15;
+
+  doc.setFontSize(18);
+
+  doc.setTextColor(34, 197, 94);
+
+  doc.text(
+    `Grand Total : ₹${grandTotal.toFixed(2)}`,
+    110,
+    y
+  );
+
+  // =========================
+  // FOOTER
+  // =========================
+
+  y += 25;
+
+  doc.setFontSize(12);
+
+  doc.setTextColor(100);
+
+  doc.text(
+    "Thank You For Shopping With SuperMart!",
+    45,
+    y
+  );
+
+  doc.text(
+    "Visit Again",
+    80,
+    y + 10
+  );
+
+  // =========================
+  // SAVE PDF
+  // =========================
+
+  doc.save(
+    `${customerName}-Invoice.pdf`
+  );
+
+}
+// ==========================
+// BARCODE SCANNER
+// ==========================
+
+let scanner = null;
+
+// OPEN SCANNER
+
+function openScanner() {
+
+  // Show Modal
+
+  document
+  .getElementById("scannerModal")
+  .classList.remove("hidden");
+
+  document
+  .getElementById("scannerModal")
+  .classList.add("flex");
+
+  // Prevent Multiple Scanner Instances
+
+  if (scanner) {
+
+    return;
+
+  }
+
+  // Create Scanner
+
+  scanner =
+  new Html5QrcodeScanner(
+
+    "reader",
+
+    {
+      fps: 10,
+      qrbox: {
+        width: 250,
+        height: 250
+      }
+    },
+
+    false
+
+  );
+
+  // Render Scanner
+
+  scanner.render(
+
+    onScanSuccess,
+
+    onScanFailure
+
+  );
+
+}
+
+// SUCCESS
+
+function onScanSuccess(decodedText) {
+
+  const scannedCode =
+  decodedText.trim();
+
+  const product =
+  products.find(
+
+    item =>
+
+      item.barcode === scannedCode
+
+  );
+
+  if (product) {
+
+    addToCart(product.id);
+
+    alert(product.name + " Added To Cart");
+
+  } else {
+
+    alert(
+      "Product Not Found : " + scannedCode
+    );
+
+  }
+
+  closeScanner();
+
+}
+
+// ERROR
+
+function onScanFailure(error) {
+
+  // Ignore Continuous Errors
+
+  console.log(error);
+
+}
+
+// CLOSE SCANNER
+
+function closeScanner() {
+
+  // Hide Modal
+
+  document
+  .getElementById("scannerModal")
+  .classList.add("hidden");
+
+  document
+  .getElementById("scannerModal")
+  .classList.remove("flex");
+
+  // Clear Scanner
+
+  if (scanner) {
+
+    scanner.clear()
+
+    .then(() => {
+
+      scanner = null;
+
+      document.getElementById(
+        "reader"
+      ).innerHTML = "";
+
+      console.log("Scanner Closed");
+
+    })
+
+    .catch(err => {
+
+      console.log(err);
+
+    });
+
+  }
+
+}
+
+// INITIAL LOAD
+
+renderProducts();
+
+generateBarcodes();
+
+
+// Toggle Sidebar
+
+function toggleSidebar() {
+
+  const sidebar =
+  document.getElementById("sidebar");
+
+  const overlay =
+  document.getElementById("overlay");
+
+  sidebar.classList.toggle("-translate-x-full");
+
+  overlay.classList.toggle("hidden");
+
+}
+</script>
+
+</body>
+</html>

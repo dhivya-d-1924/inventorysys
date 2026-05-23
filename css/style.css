@@ -1,0 +1,12 @@
+body{
+  font-family: sans-serif;
+}
+
+a{
+  padding:12px;
+  border-radius:12px;
+}
+
+a:hover{
+  background:orange;
+}

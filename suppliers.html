@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Supplier Management</title>
+
+  <!-- Tailwind CSS -->
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome -->
+
+  <link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+<script>
+
+tailwind.config = {
+
+  darkMode: 'class'
+
+}
+
+</script>
+</head>
+
+<body class="bg-slate-100 dark:bg-slate-900 transition duration-300">
+
+<div class="flex min-h-screen relative">
+<!-- Mobile Menu Button -->
+
+<button
+id="menuBtn"
+onclick="toggleSidebar()"
+class="lg:hidden fixed top-5 left-5 z-50 bg-orange-500 text-white w-14 h-14 rounded-2xl shadow-xl">
+
+  <i class="fa-solid fa-bars text-xl"></i>
+
+</button>
+  <!-- Sidebar -->
+
+<aside
+id="sidebar"
+class="fixed lg:static top-0 left-0 z-40 w-72 h-screen bg-slate-900 text-white p-6 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 flex flex-col">
+
+
+    <!-- Logo -->
+
+    <div class="flex items-center gap-4 mb-10">
+
+      <div
+      class="w-14 h-14 bg-orange-500 rounded-2xl flex items-center justify-center">
+
+        <i class="fa-solid fa-store text-2xl"></i>
+
+      </div>
+
+      <div>
+
+        <h1 class="text-3xl font-bold text-orange-400">
+          SuperMart
+        </h1>
+
+        <p class="text-slate-400 text-sm">
+          Inventory System
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- Navigation -->
+
+    <nav class="flex flex-col gap-3">
+
+      <a
+      href="index.html"
+      class="hover:bg-slate-800 px-5 py-3 rounded-xl transition">
+
+        <i class="fa-solid fa-chart-line mr-2"></i>
+        Dashboard
+
+      </a>
+
+      <a
+      href="billing.html"
+      class="hover:bg-slate-800 px-5 py-3 rounded-xl transition">
+
+        <i class="fa-solid fa-cash-register mr-2"></i>
+        Billing Counter
+
+      </a>
+
+      <a
+      href="products.html"
+      class="hover:bg-slate-800 px-5 py-3 rounded-xl transition">
+
+        <i class="fa-solid fa-boxes-stacked mr-2"></i>
+        Products
+
+      </a>
+
+      <a
+      href="customers.html"
+      class="hover:bg-slate-800 px-5 py-3 rounded-xl transition">
+
+        <i class="fa-solid fa-users mr-2"></i>
+        Customers
+
+      </a>
+
+      <a
+      href="suppliers.html"
+      class="bg-orange-500 px-5 py-3 rounded-xl font-semibold">
+
+        <i class="fa-solid fa-truck mr-2"></i>
+        Suppliers
+
+      </a>
+
+      <a
+      href="invoices.html"
+      class="hover:bg-slate-800 px-5 py-3 rounded-xl transition">
+
+        <i class="fa-solid fa-file-invoice mr-2"></i>
+        Invoices
+
+      </a>
+
+      <a
+      href="reports.html"
+      class="hover:bg-slate-800 px-5 py-3 rounded-xl transition">
+
+        <i class="fa-solid fa-chart-pie mr-2"></i>
+        Reports
+
+      </a>
+
+      <a
+      href="settings.html"
+      class="hover:bg-slate-800 px-5 py-3 rounded-xl transition">
+
+        <i class="fa-solid fa-gear mr-2"></i>
+        Settings
+
+      </a>
+
+    </nav>
+
+    <!-- Profile -->
+
+    <div
+    class="bg-slate-800 p-5 rounded-2xl mt-auto">
+
+      <div class="flex items-center gap-4">
+
+        <div
+        class="w-14 h-14 rounded-full bg-orange-500 flex items-center justify-center text-2xl">
+
+          👨
+
+        </div>
+
+        <div>
+
+          <h2 class="font-bold">
+            Admin
+          </h2>
+
+          <p class="text-slate-400 text-sm">
+            Store Manager
+          </p>
+
+        </div>
+
+      </div>
+      </div>
+<!-- Close Button -->
+
+<div class="flex justify-end lg:hidden mb-5">
+
+  <button
+  onclick="toggleSidebar()"
+  class="text-white text-3xl">
+
+    <i class="fa-solid fa-xmark"></i>
+
+  </button>
+
+</div>
+
+  </aside>
+<!-- Overlay -->
+
+<div
+id="overlay"
+onclick="toggleSidebar()"
+class="fixed inset-0 bg-black/50 z-30 hidden lg:hidden">
+
+</div>
+  <!-- Main Content -->
+
+  <main class="flex-1 p-4 sm:p-6 lg:p-10 overflow-hidden lg:ml-0">
+
+    <!-- Header -->
+<button
+onclick="toggleDarkMode()"
+class="bg-slate-800 text-white px-5 py-3 rounded-2xl font-semibold">
+
+  🌙 Dark Mode
+
+</button>
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 mb-10 mt-20 lg:mt-0">
+
+      <div>
+
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-800">
+          Suppliers
+        </h1>
+
+        <p class="text-slate-500 mt-2">
+          Inventory Supplier Management System
+        </p>
+
+      </div>
+
+      <div>
+
+        <button
+        onclick="openModal()"
+        class="bg-blue-500 hover:bg-blue-600 text-white px-8 py-4 rounded-2xl text-lg font-semibold shadow transition">
+
+          <i class="fa-solid fa-plus mr-2"></i>
+          Add Supplier
+
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- Dashboard Cards -->
+
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 mb-8">
+
+      <!-- Total Suppliers -->
+
+      <div class="bg-white p-6 rounded-3xl shadow">
+
+        <div class="flex items-center justify-between">
+
+          <div>
+
+            <h2 class="text-slate-500 text-lg">
+              Total Suppliers
+            </h2>
+
+            <h1
+            id="totalSuppliers"
+            class="text-4xl font-bold mt-3 text-blue-600">
+
+              0
+
+            </h1>
+
+          </div>
+
+          <div
+          class="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center">
+
+            <i class="fa-solid fa-users text-blue-500 text-2xl"></i>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Active Suppliers -->
+
+      <div class="bg-white p-6 rounded-3xl shadow">
+
+        <div class="flex items-center justify-between">
+
+          <div>
+
+            <h2 class="text-slate-500 text-lg">
+              Active Suppliers
+            </h2>
+
+            <h1
+            id="activeSuppliers"
+            class="text-4xl font-bold mt-3 text-green-600">
+
+              0
+
+            </h1>
+
+          </div>
+
+          <div
+          class="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center">
+
+            <i class="fa-solid fa-circle-check text-green-500 text-2xl"></i>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Pending -->
+
+      <div class="bg-white p-6 rounded-3xl shadow">
+
+        <div class="flex items-center justify-between">
+
+          <div>
+
+            <h2 class="text-slate-500 text-lg">
+              Pending Deliveries
+            </h2>
+
+            <h1
+            id="pendingSuppliers"
+            class="text-4xl font-bold mt-3 text-orange-500">
+
+              0
+
+            </h1>
+
+          </div>
+
+          <div
+          class="w-16 h-16 bg-orange-100 rounded-2xl flex items-center justify-center">
+
+            <i class="fa-solid fa-clock text-orange-500 text-2xl"></i>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Categories -->
+
+      <div class="bg-white p-6 rounded-3xl shadow">
+
+        <div class="flex items-center justify-between">
+
+          <div>
+
+            <h2 class="text-slate-500 text-lg">
+              Categories
+            </h2>
+
+            <h1
+            id="supplierCategories"
+            class="text-4xl font-bold mt-3 text-purple-600">
+
+              0
+
+            </h1>
+
+          </div>
+
+          <div
+          class="w-16 h-16 bg-purple-100 rounded-2xl flex items-center justify-center">
+
+            <i class="fa-solid fa-tags text-purple-500 text-2xl"></i>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Supplier Table -->
+
+    <div class="bg-white p-6 rounded-3xl shadow">
+
+      <!-- Search -->
+
+      <div class="flex flex-col lg:flex-row gap-4 mb-6">
+
+        <div class="relative flex-1">
+
+          <i class="fa-solid fa-search absolute left-4 top-5 text-slate-400"></i>
+
+          <input
+          type="text"
+          id="search"
+          placeholder="Search Supplier..."
+          class="border border-slate-200 p-4 pl-12 rounded-2xl w-full outline-none focus:ring-2 focus:ring-blue-400"
+          onkeyup="searchSuppliers()">
+
+        </div>
+
+        <select
+        id="filter"
+        onchange="filterSuppliers()"
+        class="border border-slate-200 p-4 rounded-2xl outline-none focus:ring-2 focus:ring-blue-400">
+
+          <option value="all">All Suppliers</option>
+          <option value="active">Active</option>
+          <option value="pending">Pending</option>
+
+        </select>
+
+      </div>
+
+      <!-- Table -->
+
+      <div class="overflow-x-auto">
+
+        <table class="w-full min-w-[1200px]">
+
+          <thead>
+
+            <tr class="bg-slate-100 text-slate-700">
+
+              <th class="p-4 text-left">Profile</th>
+              <th class="p-4 text-left">Supplier</th>
+              <th class="p-4">Company</th>
+              <th class="p-4">Phone</th>
+              <th class="p-4">Email</th>
+              <th class="p-4">Category</th>
+              <th class="p-4">Products</th>
+              <th class="p-4">Status</th>
+              <th class="p-4">Action</th>
+
+            </tr>
+
+          </thead>
+
+          <tbody id="supplierTable"></tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  </main>
+
+</div>
+
+<!-- Add Supplier Modal -->
+
+<div
+id="supplierModal"
+class="fixed inset-0 bg-black/60 hidden items-center justify-center z-50 p-5">
+
+  <div class="bg-white p-8 rounded-3xl w-full max-w-xl">
+
+    <div class="flex items-center justify-between mb-6">
+
+      <h1 class="text-3xl font-bold">
+        Add Supplier
+      </h1>
+
+      <button
+      onclick="closeModal()"
+      class="text-red-500 text-2xl">
+
+        <i class="fa-solid fa-xmark"></i>
+
+      </button>
+
+    </div>
+
+    <div class="space-y-4">
+
+      <input
+      type="text"
+      id="supplierName"
+      placeholder="Supplier Name"
+      class="border border-slate-200 p-4 rounded-2xl w-full">
+
+      <input
+      type="text"
+      id="supplierCompany"
+      placeholder="Company Name"
+      class="border border-slate-200 p-4 rounded-2xl w-full">
+
+      <input
+      type="text"
+      id="supplierPhone"
+      placeholder="Phone Number"
+      class="border border-slate-200 p-4 rounded-2xl w-full">
+
+      <input
+      type="email"
+      id="supplierEmail"
+      placeholder="Email Address"
+      class="border border-slate-200 p-4 rounded-2xl w-full">
+
+      <input
+      type="text"
+      id="supplierCategory"
+      placeholder="Category"
+      class="border border-slate-200 p-4 rounded-2xl w-full">
+
+      <input
+      type="text"
+      id="supplierProfile"
+      placeholder="Emoji Profile"
+      class="border border-slate-200 p-4 rounded-2xl w-full">
+
+    </div>
+
+    <div class="flex gap-4 mt-6">
+
+      <button
+      onclick="addSupplier()"
+      class="bg-green-500 hover:bg-green-600 text-white px-6 py-4 rounded-2xl w-full font-semibold">
+
+        Save Supplier
+
+      </button>
+
+      <button
+      onclick="closeModal()"
+      class="bg-red-500 hover:bg-red-600 text-white px-6 py-4 rounded-2xl w-full font-semibold">
+
+        Cancel
+
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+function toggleDarkMode() {
+
+  document.documentElement.classList.toggle("dark");
+
+  // Save Theme
+
+  if (
+    document.documentElement.classList.contains("dark")
+  ) {
+
+    localStorage.setItem("theme", "dark");
+
+  } else {
+
+    localStorage.setItem("theme", "light");
+
+  }
+
+}
+
+// Load Saved Theme
+
+if (localStorage.getItem("theme") === "dark") {
+
+  document.documentElement.classList.add("dark");
+
+}
+let suppliers = [
+
+  {
+    id: 1,
+    profile: "👨",
+    name: "Raj",
+    company: "Aavin",
+    phone: "9876543210",
+    email: "raj@aavin.com",
+    category: "Dairy",
+    products: 25,
+    status: "Active"
+  },
+
+  {
+    id: 2,
+    profile: "👩",
+    name: "Priya",
+    company: "Fresh Farm",
+    phone: "9876501234",
+    email: "priya@freshfarm.com",
+    category: "Vegetables",
+    products: 40,
+    status: "Pending"
+  },
+
+  {
+    id: 3,
+    profile: "🧔",
+    name: "Kumar",
+    company: "TechZone",
+    phone: "9876512345",
+    email: "kumar@techzone.com",
+    category: "Electronics",
+    products: 18,
+    status: "Active"
+  },
+
+  {
+    id: 4,
+    profile: "👨‍💼",
+    name: "Arun",
+    company: "OfficeMart",
+    phone: "9876523456",
+    email: "arun@officemart.com",
+    category: "Office Supplies",
+    products: 30,
+    status: "Active"
+  },
+
+  {
+    id: 5,
+    profile: "👩‍💼",
+    name: "Divya",
+    company: "Fashion Hub",
+    phone: "9876534567",
+    email: "divya@fashionhub.com",
+    category: "Clothing",
+    products: 50,
+    status: "Pending"
+  }
+
+];
+
+function renderSuppliers(data = suppliers) {
+
+  const table =
+  document.getElementById("supplierTable");
+
+  table.innerHTML = "";
+
+  data.forEach(supplier => {
+
+    const statusColor =
+    supplier.status === "Active"
+    ? "bg-green-100 text-green-700"
+    : "bg-orange-100 text-orange-700";
+
+    table.innerHTML += `
+
+      <tr class="border-b hover:bg-slate-50 transition">
+
+        <td class="p-4 text-4xl text-center">
+          ${supplier.profile}
+        </td>
+
+        <td class="font-semibold">
+          ${supplier.name}
+        </td>
+
+        <td class="text-center">
+          ${supplier.company}
+        </td>
+
+        <td class="text-center">
+          ${supplier.phone}
+        </td>
+
+        <td class="text-center">
+          ${supplier.email}
+        </td>
+
+        <td class="text-center">
+          ${supplier.category}
+        </td>
+
+        <td class="text-center font-bold text-blue-600">
+          ${supplier.products}
+        </td>
+
+        <td class="text-center">
+
+          <span class="${statusColor} px-4 py-2 rounded-full text-sm font-semibold">
+
+            ${supplier.status}
+
+          </span>
+
+        </td>
+
+        <td class="text-center">
+
+          <button
+          onclick="deleteSupplier(${supplier.id})"
+          class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-xl transition">
+
+            Delete
+
+          </button>
+
+        </td>
+
+      </tr>
+
+    `;
+  });
+
+  updateDashboard();
+}
+
+function updateDashboard() {
+
+  document.getElementById("totalSuppliers").innerText =
+  suppliers.length;
+
+  const active =
+  suppliers.filter(supplier =>
+    supplier.status === "Active"
+  );
+
+  document.getElementById("activeSuppliers").innerText =
+  active.length;
+
+  const pending =
+  suppliers.filter(supplier =>
+    supplier.status === "Pending"
+  );
+
+  document.getElementById("pendingSuppliers").innerText =
+  pending.length;
+
+  const categories =
+  [...new Set(
+    suppliers.map(supplier =>
+      supplier.category
+    )
+  )];
+
+  document.getElementById("supplierCategories").innerText =
+  categories.length;
+}
+
+function searchSuppliers() {
+
+  const keyword =
+  document.getElementById("search")
+  .value
+  .toLowerCase();
+
+  const filtered =
+  suppliers.filter(supplier =>
+    supplier.name.toLowerCase().includes(keyword)
+  );
+
+  renderSuppliers(filtered);
+}
+
+function filterSuppliers() {
+
+  const value =
+  document.getElementById("filter").value;
+
+  if (value === "active") {
+
+    renderSuppliers(
+      suppliers.filter(supplier =>
+        supplier.status === "Active"
+      )
+    );
+
+  } else if (value === "pending") {
+
+    renderSuppliers(
+      suppliers.filter(supplier =>
+        supplier.status === "Pending"
+      )
+    );
+
+  } else {
+
+    renderSuppliers(suppliers);
+  }
+}
+
+function openModal() {
+
+  document
+  .getElementById("supplierModal")
+  .classList.remove("hidden");
+
+  document
+  .getElementById("supplierModal")
+  .classList.add("flex");
+}
+
+function closeModal() {
+
+  document
+  .getElementById("supplierModal")
+  .classList.add("hidden");
+
+  document
+  .getElementById("supplierModal")
+  .classList.remove("flex");
+}
+
+function addSupplier() {
+
+  const name =
+  document.getElementById("supplierName").value;
+
+  const company =
+  document.getElementById("supplierCompany").value;
+
+  const phone =
+  document.getElementById("supplierPhone").value;
+
+  const email =
+  document.getElementById("supplierEmail").value;
+
+  const category =
+  document.getElementById("supplierCategory").value;
+
+  const profile =
+  document.getElementById("supplierProfile").value;
+
+  if (!name || !company || !phone || !email || !category || !profile) {
+
+    alert("Please fill all fields");
+
+    return;
+  }
+
+  suppliers.push({
+
+    id: Date.now(),
+
+    profile,
+
+    name,
+
+    company,
+
+    phone,
+
+    email,
+
+    category,
+
+    products: 0,
+
+    status: "Active"
+
+  });
+
+  renderSuppliers();
+
+  clearFields();
+
+  closeModal();
+}
+
+function clearFields() {
+
+  document.getElementById("supplierName").value = "";
+
+  document.getElementById("supplierCompany").value = "";
+
+  document.getElementById("supplierPhone").value = "";
+
+  document.getElementById("supplierEmail").value = "";
+
+  document.getElementById("supplierCategory").value = "";
+
+  document.getElementById("supplierProfile").value = "";
+}
+
+function deleteSupplier(id) {
+
+  suppliers =
+  suppliers.filter(supplier =>
+    supplier.id !== id
+  );
+
+  renderSuppliers();
+}
+
+renderSuppliers();
+
+// Toggle Sidebar
+
+function toggleSidebar() {
+
+  const sidebar =
+  document.getElementById("sidebar");
+
+  const overlay =
+  document.getElementById("overlay");
+
+  sidebar.classList.toggle("-translate-x-full");
+
+  overlay.classList.toggle("hidden");
+
+}
+</script>
+
+</body>
+</html>

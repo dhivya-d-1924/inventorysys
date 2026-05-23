@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Customer Management</title>
+
+  <!-- Tailwind CSS -->
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome -->
+
+  <link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+<script>
+
+tailwind.config = {
+
+  darkMode: 'class'
+
+}
+
+</script>
+</head>
+<body class="bg-slate-100 dark:bg-slate-900 transition duration-300">
+
+<div class="flex min-h-screen relative">
+<!-- Mobile Menu Button -->
+
+<button
+id="menuBtn"
+onclick="toggleSidebar()"
+class="lg:hidden fixed top-5 left-5 z-50 bg-orange-500 text-white w-14 h-14 rounded-2xl shadow-xl">
+
+  <i class="fa-solid fa-bars text-xl"></i>
+
+</button>
+  <!-- Sidebar -->
+
+<aside
+id="sidebar"
+class="fixed lg:static top-0 left-0 z-40 w-72 h-screen bg-slate-900 text-white p-6 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 flex flex-col">
+
+    <!-- Logo -->
+
+    <div class="flex items-center gap-4 mb-10">
+
+      <div
+      class="w-14 h-14 bg-orange-500 rounded-2xl flex items-center justify-center">
+
+        <i class="fa-solid fa-store text-2xl"></i>
+
+      </div>
+
+      <div>
+
+        <h1 class="text-3xl font-bold text-orange-400">
+          SuperMart
+        </h1>
+
+        <p class="text-slate-400 text-sm">
+          Inventory System
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- Navigation -->
+
+    <nav class="flex flex-col gap-3">
+
+      <a
+      href="index.html"
+      class="hover:bg-slate-800 px-5 py-3 rounded-xl transition">
+
+        <i class="fa-solid fa-chart-line mr-2"></i>
+        Dashboard
+
+      </a>
+
+      <a
+      href="billing.html"
+      class="hover:bg-slate-800 px-5 py-3 rounded-xl transition">
+
+        <i class="fa-solid fa-cash-register mr-2"></i>
+        Billing Counter
+
+      </a>
+
+      <a
+      href="products.html"
+      class="hover:bg-slate-800 px-5 py-3 rounded-xl transition">
+
+        <i class="fa-solid fa-boxes-stacked mr-2"></i>
+        Products
+
+      </a>
+
+      <a
+      href="customers.html"
+      class="bg-orange-500 px-5 py-3 rounded-xl font-semibold">
+
+        <i class="fa-solid fa-users mr-2"></i>
+        Customers
+
+      </a>
+
+      <a
+      href="suppliers.html"
+      class="hover:bg-slate-800 px-5 py-3 rounded-xl transition">
+
+        <i class="fa-solid fa-truck mr-2"></i>
+        Suppliers
+
+      </a>
+
+      <a
+      href="invoices.html"
+      class="hover:bg-slate-800 px-5 py-3 rounded-xl transition">
+
+        <i class="fa-solid fa-file-invoice mr-2"></i>
+        Invoices
+
+      </a>
+
+      <a
+      href="reports.html"
+      class="hover:bg-slate-800 px-5 py-3 rounded-xl transition">
+
+        <i class="fa-solid fa-chart-pie mr-2"></i>
+        Reports
+
+      </a>
+
+      <a
+      href="settings.html"
+      class="hover:bg-slate-800 px-5 py-3 rounded-xl transition">
+
+        <i class="fa-solid fa-gear mr-2"></i>
+        Settings
+
+      </a>
+
+    </nav>
+
+    <!-- Profile -->
+
+    <div
+    class="bg-slate-800 p-5 rounded-2xl mt-auto">
+
+      <div class="flex items-center gap-4">
+
+        <div
+        class="w-14 h-14 rounded-full bg-orange-500 flex items-center justify-center text-2xl">
+
+          👨
+
+        </div>
+
+        <div>
+
+          <h2 class="font-bold">
+            Admin
+          </h2>
+
+          <p class="text-slate-400 text-sm">
+            Store Manager
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+<!-- Close Button -->
+
+<div class="flex justify-end lg:hidden mb-5">
+
+  <button
+  onclick="toggleSidebar()"
+  class="text-white text-3xl">
+
+    <i class="fa-solid fa-xmark"></i>
+
+  </button>
+
+</div>
+  </aside>
+
+  <!-- Overlay -->
+
+<div
+id="overlay"
+onclick="toggleSidebar()"
+class="fixed inset-0 bg-black/50 z-30 hidden lg:hidden">
+
+</div>
+
+  <!-- Main Content -->
+
+ <main class="flex-1 p-4 sm:p-6 lg:p-10 overflow-hidden lg:ml-0">
+
+    <!-- Header -->
+<button
+onclick="toggleDarkMode()"
+class="bg-slate-800 text-white px-5 py-3 rounded-2xl font-semibold">
+
+  🌙 Dark Mode
+
+</button>
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 mb-10 mt-20 lg:mt-0">
+
+      <div>
+
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-800">
+          Customers
+        </h1>
+
+        <p class="text-slate-500 mt-2">
+          Inventory Customer Management System
+        </p>
+
+      </div>
+
+      <div>
+
+        <button
+        onclick="openModal()"
+        class="bg-blue-500 hover:bg-blue-600 text-white px-8 py-4 rounded-2xl text-lg font-semibold shadow transition">
+
+          <i class="fa-solid fa-plus mr-2"></i>
+          Add Customer
+
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- Dashboard Cards -->
+
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 mb-8">
+
+      <!-- Total Customers -->
+
+      <div class="bg-white p-6 rounded-3xl shadow">
+
+        <div class="flex items-center justify-between">
+
+          <div>
+
+            <h2 class="text-slate-500 text-lg">
+              Total Customers
+            </h2>
+
+            <h1
+            id="totalCustomers"
+            class="text-4xl font-bold mt-3 text-blue-600">
+
+              0
+
+            </h1>
+
+          </div>
+
+          <div
+          class="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center">
+
+            <i class="fa-solid fa-users text-blue-500 text-2xl"></i>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Premium -->
+
+      <div class="bg-white p-6 rounded-3xl shadow">
+
+        <div class="flex items-center justify-between">
+
+          <div>
+
+            <h2 class="text-slate-500 text-lg">
+              Premium Members
+            </h2>
+
+            <h1
+            id="premiumCustomers"
+            class="text-4xl font-bold mt-3 text-purple-600">
+
+              0
+
+            </h1>
+
+          </div>
+
+          <div
+          class="w-16 h-16 bg-purple-100 rounded-2xl flex items-center justify-center">
+
+            <i class="fa-solid fa-crown text-purple-500 text-2xl"></i>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Active -->
+
+      <div class="bg-white p-6 rounded-3xl shadow">
+
+        <div class="flex items-center justify-between">
+
+          <div>
+
+            <h2 class="text-slate-500 text-lg">
+              Active Customers
+            </h2>
+
+            <h1
+            id="activeCustomers"
+            class="text-4xl font-bold mt-3 text-green-600">
+
+              0
+
+            </h1>
+
+          </div>
+
+          <div
+          class="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center">
+
+            <i class="fa-solid fa-user-check text-green-500 text-2xl"></i>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- New -->
+
+      <div class="bg-white p-6 rounded-3xl shadow">
+
+        <div class="flex items-center justify-between">
+
+          <div>
+
+            <h2 class="text-slate-500 text-lg">
+              New This Month
+            </h2>
+
+            <h1
+            id="newCustomers"
+            class="text-4xl font-bold mt-3 text-orange-500">
+
+              0
+
+            </h1>
+
+          </div>
+
+          <div
+          class="w-16 h-16 bg-orange-100 rounded-2xl flex items-center justify-center">
+
+            <i class="fa-solid fa-user-plus text-orange-500 text-2xl"></i>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Customer Table -->
+
+    <div class="bg-white p-6 rounded-3xl shadow">
+
+      <!-- Search -->
+
+      <div class="flex flex-col lg:flex-row gap-4 mb-6">
+
+        <div class="relative flex-1">
+
+          <i class="fa-solid fa-search absolute left-4 top-5 text-slate-400"></i>
+
+          <input
+          type="text"
+          id="search"
+          placeholder="Search Customer..."
+          class="border border-slate-200 p-4 pl-12 rounded-2xl w-full outline-none focus:ring-2 focus:ring-blue-400"
+          onkeyup="searchCustomers()">
+
+        </div>
+
+        <select
+        id="filter"
+        onchange="filterCustomers()"
+        class="border border-slate-200 p-4 rounded-2xl outline-none focus:ring-2 focus:ring-blue-400">
+
+          <option value="all">All Customers</option>
+          <option value="premium">Premium</option>
+          <option value="regular">Regular</option>
+
+        </select>
+
+      </div>
+
+      <!-- Table -->
+
+      <div class="overflow-x-auto">
+
+        <table class="w-full min-w-[1000px]">
+
+          <thead>
+
+            <tr class="bg-slate-100 text-slate-700">
+
+              <th class="p-4 text-left">Profile</th>
+              <th class="p-4 text-left">Customer Name</th>
+              <th class="p-4">Phone</th>
+              <th class="p-4">Email</th>
+              <th class="p-4">City</th>
+              <th class="p-4">Orders</th>
+              <th class="p-4">Membership</th>
+              <th class="p-4">Status</th>
+              <th class="p-4">Action</th>
+
+            </tr>
+
+          </thead>
+
+          <tbody id="customerTable"></tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  </main>
+
+</div>
+
+<!-- Add Customer Modal -->
+
+<div
+id="customerModal"
+class="fixed inset-0 bg-black/60 hidden items-center justify-center z-50 p-5">
+
+  <div class="bg-white p-8 rounded-3xl w-full max-w-xl">
+
+    <div class="flex items-center justify-between mb-6">
+
+      <h1 class="text-3xl font-bold">
+        Add Customer
+      </h1>
+
+      <button
+      onclick="closeModal()"
+      class="text-red-500 text-2xl">
+
+        <i class="fa-solid fa-xmark"></i>
+
+      </button>
+
+    </div>
+
+    <div class="space-y-4">
+
+      <input
+      type="text"
+      id="customerName"
+      placeholder="Customer Name"
+      class="border border-slate-200 p-4 rounded-2xl w-full">
+
+      <input
+      type="text"
+      id="customerPhone"
+      placeholder="Phone Number"
+      class="border border-slate-200 p-4 rounded-2xl w-full">
+
+      <input
+      type="email"
+      id="customerEmail"
+      placeholder="Email Address"
+      class="border border-slate-200 p-4 rounded-2xl w-full">
+
+      <input
+      type="text"
+      id="customerCity"
+      placeholder="City"
+      class="border border-slate-200 p-4 rounded-2xl w-full">
+
+      <select
+      id="customerMembership"
+      class="border border-slate-200 p-4 rounded-2xl w-full">
+
+        <option value="Regular">Regular</option>
+        <option value="Premium">Premium</option>
+
+      </select>
+
+      <input
+      type="text"
+      id="customerProfile"
+      placeholder="Emoji Profile"
+      class="border border-slate-200 p-4 rounded-2xl w-full">
+
+    </div>
+
+    <div class="flex gap-4 mt-6">
+
+      <button
+      onclick="addCustomer()"
+      class="bg-green-500 hover:bg-green-600 text-white px-6 py-4 rounded-2xl w-full font-semibold">
+
+        Save Customer
+
+      </button>
+
+      <button
+      onclick="closeModal()"
+      class="bg-red-500 hover:bg-red-600 text-white px-6 py-4 rounded-2xl w-full font-semibold">
+
+        Cancel
+
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+function toggleDarkMode() {
+
+  document.documentElement.classList.toggle("dark");
+
+  // Save Theme
+
+  if (
+    document.documentElement.classList.contains("dark")
+  ) {
+
+    localStorage.setItem("theme", "dark");
+
+  } else {
+
+    localStorage.setItem("theme", "light");
+
+  }
+
+}
+
+// Load Saved Theme
+
+if (localStorage.getItem("theme") === "dark") {
+
+  document.documentElement.classList.add("dark");
+
+}
+let customers = [
+
+  {
+    id: 1,
+    profile: "🧑",
+    name: "John",
+    phone: "9876543210",
+    email: "john@gmail.com",
+    city: "Chennai",
+    orders: 15,
+    membership: "Premium",
+    status: "Active"
+  },
+
+  {
+    id: 2,
+    profile: "👩",
+    name: "Sophia",
+    phone: "9876501234",
+    email: "sophia@gmail.com",
+    city: "Bangalore",
+    orders: 8,
+    membership: "Regular",
+    status: "Active"
+  },
+
+  {
+    id: 3,
+    profile: "🧔",
+    name: "David",
+    phone: "9876511111",
+    email: "david@gmail.com",
+    city: "Hyderabad",
+    orders: 22,
+    membership: "Premium",
+    status: "Active"
+  },
+
+  {
+    id: 4,
+    profile: "👨",
+    name: "Arun",
+    phone: "9876522222",
+    email: "arun@gmail.com",
+    city: "Coimbatore",
+    orders: 4,
+    membership: "Regular",
+    status: "Inactive"
+  },
+
+  {
+    id: 5,
+    profile: "👩‍💼",
+    name: "Priya",
+    phone: "9876533333",
+    email: "priya@gmail.com",
+    city: "Madurai",
+    orders: 12,
+    membership: "Premium",
+    status: "Active"
+  }
+
+];
+
+function renderCustomers(data = customers) {
+
+  const table =
+  document.getElementById("customerTable");
+
+  table.innerHTML = "";
+
+  data.forEach(customer => {
+
+    const membershipColor =
+    customer.membership === "Premium"
+    ? "bg-purple-100 text-purple-700"
+    : "bg-slate-100 text-slate-700";
+
+    const statusColor =
+    customer.status === "Active"
+    ? "bg-green-100 text-green-700"
+    : "bg-red-100 text-red-700";
+
+    table.innerHTML += `
+
+      <tr class="border-b hover:bg-slate-50 transition">
+
+        <td class="p-4 text-4xl text-center">
+          ${customer.profile}
+        </td>
+
+        <td class="font-semibold">
+          ${customer.name}
+        </td>
+
+        <td class="text-center">
+          ${customer.phone}
+        </td>
+
+        <td class="text-center">
+          ${customer.email}
+        </td>
+
+        <td class="text-center">
+          ${customer.city}
+        </td>
+
+        <td class="text-center font-bold text-blue-600">
+          ${customer.orders}
+        </td>
+
+        <td class="text-center">
+
+          <span class="${membershipColor} px-4 py-2 rounded-full text-sm font-semibold">
+
+            ${customer.membership}
+
+          </span>
+
+        </td>
+
+        <td class="text-center">
+
+          <span class="${statusColor} px-4 py-2 rounded-full text-sm font-semibold">
+
+            ${customer.status}
+
+          </span>
+
+        </td>
+
+        <td class="text-center">
+
+          <button
+          onclick="deleteCustomer(${customer.id})"
+          class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-xl transition">
+
+            Delete
+
+          </button>
+
+        </td>
+
+      </tr>
+
+    `;
+  });
+
+  updateDashboard();
+}
+
+function updateDashboard() {
+
+  document.getElementById("totalCustomers").innerText =
+  customers.length;
+
+  const premium =
+  customers.filter(customer =>
+    customer.membership === "Premium"
+  );
+
+  document.getElementById("premiumCustomers").innerText =
+  premium.length;
+
+  const active =
+  customers.filter(customer =>
+    customer.status === "Active"
+  );
+
+  document.getElementById("activeCustomers").innerText =
+  active.length;
+
+  document.getElementById("newCustomers").innerText =
+  3;
+}
+
+function searchCustomers() {
+
+  const keyword =
+  document.getElementById("search")
+  .value
+  .toLowerCase();
+
+  const filtered =
+  customers.filter(customer =>
+    customer.name.toLowerCase().includes(keyword)
+  );
+
+  renderCustomers(filtered);
+}
+
+function filterCustomers() {
+
+  const value =
+  document.getElementById("filter").value;
+
+  if (value === "premium") {
+
+    renderCustomers(
+      customers.filter(customer =>
+        customer.membership === "Premium"
+      )
+    );
+
+  } else if (value === "regular") {
+
+    renderCustomers(
+      customers.filter(customer =>
+        customer.membership === "Regular"
+      )
+    );
+
+  } else {
+
+    renderCustomers(customers);
+  }
+}
+
+function openModal() {
+
+  document
+  .getElementById("customerModal")
+  .classList.remove("hidden");
+
+  document
+  .getElementById("customerModal")
+  .classList.add("flex");
+}
+
+function closeModal() {
+
+  document
+  .getElementById("customerModal")
+  .classList.add("hidden");
+
+  document
+  .getElementById("customerModal")
+  .classList.remove("flex");
+}
+
+function addCustomer() {
+
+  const name =
+  document.getElementById("customerName").value;
+
+  const phone =
+  document.getElementById("customerPhone").value;
+
+  const email =
+  document.getElementById("customerEmail").value;
+
+  const city =
+  document.getElementById("customerCity").value;
+
+  const membership =
+  document.getElementById("customerMembership").value;
+
+  const profile =
+  document.getElementById("customerProfile").value;
+
+  if (!name || !phone || !email || !city || !profile) {
+
+    alert("Please fill all fields");
+
+    return;
+  }
+
+  customers.push({
+
+    id: Date.now(),
+
+    profile,
+
+    name,
+
+    phone,
+
+    email,
+
+    city,
+
+    orders: 0,
+
+    membership,
+
+    status: "Active"
+
+  });
+
+  renderCustomers();
+
+  clearFields();
+
+  closeModal();
+}
+
+function clearFields() {
+
+  document.getElementById("customerName").value = "";
+
+  document.getElementById("customerPhone").value = "";
+
+  document.getElementById("customerEmail").value = "";
+
+  document.getElementById("customerCity").value = "";
+
+  document.getElementById("customerProfile").value = "";
+}
+
+function deleteCustomer(id) {
+
+  customers =
+  customers.filter(customer => customer.id !== id);
+
+  renderCustomers();
+}
+
+renderCustomers();
+
+// Toggle Sidebar
+
+function toggleSidebar() {
+
+  const sidebar =
+  document.getElementById("sidebar");
+
+  const overlay =
+  document.getElementById("overlay");
+
+  sidebar.classList.toggle("-translate-x-full");
+
+  overlay.classList.toggle("hidden");
+
+}
+</script>
+
+</body>
+</html>

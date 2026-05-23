@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+  name="viewport"
+  content="width=device-width, initial-scale=1.0"/>
+
+  <title>SuperMart Dashboard</title>
+
+  <!-- Tailwind CSS -->
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Chart JS -->
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Font Awesome -->
+
+  <link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <script>
+
+tailwind.config = {
+
+  darkMode: 'class'
+
+}
+
+</script>
+</head>
+
+<body class="bg-slate-100 dark:bg-slate-900 transition duration-300">
+
+<!-- Main Layout -->
+
+<div class="flex min-h-screen relative">
+<!-- Mobile Menu Button -->
+
+<button
+id="menuBtn"
+onclick="toggleSidebar()"
+class="lg:hidden fixed top-5 left-5 z-50 bg-orange-500 text-white w-14 h-14 rounded-2xl shadow-xl">
+
+  <i class="fa-solid fa-bars text-xl"></i>
+
+</button>
+  <!-- Sidebar -->
+
+<aside
+id="sidebar"
+class="fixed lg:static top-0 left-0 z-40 w-72 h-screen bg-slate-900 text-white p-6 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 flex flex-col">
+
+
+    <!-- Logo -->
+
+    <div class="flex items-center gap-4 mb-10">
+
+      <div
+      class="w-14 h-14 bg-orange-500 rounded-2xl flex items-center justify-center">
+
+        <i class="fa-solid fa-store text-2xl"></i>
+
+      </div>
+
+      <div>
+
+        <h1 class="text-3xl font-bold text-orange-400">
+          SuperMart
+        </h1>
+
+        <p class="text-slate-400 text-sm">
+          Inventory System
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- Navigation -->
+
+    <nav class="flex flex-col gap-3">
+
+      <a
+      href="index.html"
+      class="bg-orange-500 px-5 py-3 rounded-xl font-semibold">
+
+        <i class="fa-solid fa-chart-line mr-2"></i>
+        Dashboard
+
+      </a>
+
+      <a
+      href="billing.html"
+      class="hover:bg-slate-800 px-5 py-3 rounded-xl transition">
+
+        <i class="fa-solid fa-cash-register mr-2"></i>
+        Billing Counter
+
+      </a>
+
+      <a
+      href="products.html"
+      class="hover:bg-slate-800 px-5 py-3 rounded-xl transition">
+
+        <i class="fa-solid fa-boxes-stacked mr-2"></i>
+        Products
+
+      </a>
+
+      <a
+      href="customers.html"
+      class="hover:bg-slate-800 px-5 py-3 rounded-xl transition">
+
+        <i class="fa-solid fa-users mr-2"></i>
+        Customers
+
+      </a>
+
+      <a
+      href="suppliers.html"
+      class="hover:bg-slate-800 px-5 py-3 rounded-xl transition">
+
+        <i class="fa-solid fa-truck mr-2"></i>
+        Suppliers
+
+      </a>
+
+      <a
+      href="invoices.html"
+      class="hover:bg-slate-800 px-5 py-3 rounded-xl transition">
+
+        <i class="fa-solid fa-file-invoice mr-2"></i>
+        Invoices
+
+      </a>
+
+      <a
+      href="reports.html"
+      class="hover:bg-slate-800 px-5 py-3 rounded-xl transition">
+
+        <i class="fa-solid fa-chart-pie mr-2"></i>
+        Reports
+
+      </a>
+
+      <a
+      href="settings.html"
+      class="hover:bg-slate-800 px-5 py-3 rounded-xl transition">
+
+        <i class="fa-solid fa-gear mr-2"></i>
+        Settings
+
+      </a>
+
+    </nav>
+
+    <!-- Profile Card -->
+
+    <div
+    class="bg-slate-800 p-5 rounded-2xl mt-auto">
+
+      <div class="flex items-center gap-4">
+
+        <div
+        class="w-14 h-14 rounded-full bg-orange-500 flex items-center justify-center text-2xl">
+
+          👨
+
+        </div>
+
+        <div>
+
+          <h2 class="font-bold">
+            Admin
+          </h2>
+
+          <p class="text-slate-400 text-sm">
+            Store Manager
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+<!-- Close Button -->
+
+<div class="flex justify-end lg:hidden mb-5">
+
+  <button
+  onclick="toggleSidebar()"
+  class="text-white text-3xl">
+
+    <i class="fa-solid fa-xmark"></i>
+
+  </button>
+
+</div>
+  </aside>
+<!-- Overlay -->
+
+<div
+id="overlay"
+onclick="toggleSidebar()"
+class="fixed inset-0 bg-black/50 z-30 hidden lg:hidden">
+
+</div>
+  <!-- Main Content -->
+
+  <main class="flex-1 p-4 sm:p-6 lg:p-10 overflow-hidden lg:ml-0">
+
+    <!-- Header -->
+<button
+onclick="toggleDarkMode()"
+class="bg-slate-800 text-white px-5 py-3 rounded-2xl font-semibold">
+
+  🌙 Dark Mode
+
+</button>
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 mb-10 mt-20 lg:mt-0">
+
+      <!-- Title -->
+
+      <div>
+
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-800">
+          Dashboard
+        </h1>
+
+        <p class="text-slate-500 mt-2">
+          Welcome back! Here's your store overview.
+        </p>
+
+      </div>
+
+      <!-- Actions -->
+
+      <div class="flex flex-wrap items-center gap-4">
+
+        <!-- Notification Button -->
+
+        <button
+        onclick="showNotifications()"
+        aria-label="Notifications"
+        title="Notifications"
+        class="bg-white w-14 h-14 rounded-2xl shadow hover:bg-slate-50 transition flex items-center justify-center focus:outline-none focus:ring-4 focus:ring-orange-300">
+
+          <i class="fa-solid fa-bell text-slate-700 text-lg"></i>
+
+        </button>
+
+        <!-- New Sale Button -->
+
+        <button
+        onclick="createNewSale()"
+        aria-label="Create New Sale"
+        title="Create New Sale"
+        class="bg-orange-500 text-white px-6 h-14 rounded-2xl font-semibold shadow hover:bg-orange-600 transition flex items-center gap-3 focus:outline-none focus:ring-4 focus:ring-orange-300">
+
+          <i class="fa-solid fa-plus"></i>
+
+          <span>
+            New Sale
+          </span>
+
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- Dashboard Cards -->
+
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+
+      <!-- Card -->
+
+      <div class="bg-white p-6 rounded-3xl shadow">
+
+        <div class="flex items-center justify-between">
+
+          <div>
+
+            <p class="text-slate-500">
+              Total Sales
+            </p>
+
+            <h1 class="text-4xl font-bold text-orange-500 mt-3">
+              ₹85,000
+            </h1>
+
+            <p class="text-green-500 mt-2">
+              +12% this month
+            </p>
+
+          </div>
+
+          <div
+          class="w-16 h-16 bg-orange-100 rounded-2xl flex items-center justify-center">
+
+            <i class="fa-solid fa-indian-rupee-sign text-orange-500 text-2xl"></i>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Products -->
+
+      <div class="bg-white p-6 rounded-3xl shadow">
+
+        <div class="flex items-center justify-between">
+
+          <div>
+
+            <p class="text-slate-500">
+              Products
+            </p>
+
+            <h1 class="text-4xl font-bold mt-3">
+              125
+            </h1>
+
+            <p class="text-blue-500 mt-2">
+              10 New Products
+            </p>
+
+          </div>
+
+          <div
+          class="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center">
+
+            <i class="fa-solid fa-box text-blue-500 text-2xl"></i>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Customers -->
+
+      <div class="bg-white p-6 rounded-3xl shadow">
+
+        <div class="flex items-center justify-between">
+
+          <div>
+
+            <p class="text-slate-500">
+              Customers
+            </p>
+
+            <h1 class="text-4xl font-bold mt-3">
+              1,240
+            </h1>
+
+            <p class="text-purple-500 mt-2">
+              +30 New Customers
+            </p>
+
+          </div>
+
+          <div
+          class="w-16 h-16 bg-purple-100 rounded-2xl flex items-center justify-center">
+
+            <i class="fa-solid fa-users text-purple-500 text-2xl"></i>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Low Stock -->
+
+      <div class="bg-white p-6 rounded-3xl shadow">
+
+        <div class="flex items-center justify-between">
+
+          <div>
+
+            <p class="text-slate-500">
+              Low Stock
+            </p>
+
+            <h1 class="text-4xl font-bold text-red-500 mt-3">
+              8
+            </h1>
+
+            <p class="text-red-500 mt-2">
+              Restock Needed
+            </p>
+
+          </div>
+
+          <div
+          class="w-16 h-16 bg-red-100 rounded-2xl flex items-center justify-center">
+
+            <i class="fa-solid fa-triangle-exclamation text-red-500 text-2xl"></i>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Charts Section -->
+
+    <div class="grid grid-cols-1 xl:grid-cols-3 gap-6 mt-10">
+
+      <!-- Sales Chart -->
+
+      <div class="xl:col-span-2 bg-white p-6 rounded-3xl shadow">
+
+        <div class="flex items-center justify-between mb-6">
+
+          <div>
+
+            <h2 class="text-2xl font-bold">
+              Sales Analytics
+            </h2>
+
+            <p class="text-slate-500">
+              Monthly sales overview
+            </p>
+
+          </div>
+
+          <select class="border p-3 rounded-xl">
+
+            <option>2026</option>
+            <option>2025</option>
+
+          </select>
+
+        </div>
+
+        <canvas id="salesChart"></canvas>
+
+      </div>
+
+      <!-- Quick Stats -->
+
+      <div class="bg-white p-6 rounded-3xl shadow">
+
+        <h2 class="text-2xl font-bold mb-6">
+          Quick Stats
+        </h2>
+
+        <div class="space-y-5">
+
+          <div class="flex items-center justify-between">
+
+            <div>
+
+              <p class="text-slate-500">
+                Pending Orders
+              </p>
+
+              <h1 class="text-3xl font-bold">
+                18
+              </h1>
+
+            </div>
+
+            <div
+            class="w-14 h-14 bg-yellow-100 rounded-2xl flex items-center justify-center">
+
+              <i class="fa-solid fa-cart-shopping text-yellow-500"></i>
+
+            </div>
+
+          </div>
+
+          <div class="flex items-center justify-between">
+
+            <div>
+
+              <p class="text-slate-500">
+                Completed Orders
+              </p>
+
+              <h1 class="text-3xl font-bold">
+                220
+              </h1>
+
+            </div>
+
+            <div
+            class="w-14 h-14 bg-green-100 rounded-2xl flex items-center justify-center">
+
+              <i class="fa-solid fa-check text-green-500"></i>
+
+            </div>
+
+          </div>
+
+          <div class="flex items-center justify-between">
+
+            <div>
+
+              <p class="text-slate-500">
+                Suppliers
+              </p>
+
+              <h1 class="text-3xl font-bold">
+                32
+              </h1>
+
+            </div>
+
+            <div
+            class="w-14 h-14 bg-blue-100 rounded-2xl flex items-center justify-center">
+
+              <i class="fa-solid fa-truck text-blue-500"></i>
+
+            </div>
+
+          </div>
+
+          <div class="flex items-center justify-between">
+
+            <div>
+
+              <p class="text-slate-500">
+                Revenue
+              </p>
+
+              <h1 class="text-3xl font-bold">
+                ₹2.5L
+              </h1>
+
+            </div>
+
+            <div
+            class="w-14 h-14 bg-orange-100 rounded-2xl flex items-center justify-center">
+
+              <i class="fa-solid fa-wallet text-orange-500"></i>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Recent Orders -->
+
+    <div class="bg-white p-6 rounded-3xl shadow mt-10">
+
+      <div class="flex items-center justify-between mb-6">
+
+        <div>
+
+          <h2 class="text-2xl font-bold">
+            Recent Orders
+          </h2>
+
+          <p class="text-slate-500">
+            Latest customer purchases
+          </p>
+
+        </div>
+
+        <button
+        class="bg-slate-100 hover:bg-slate-200 px-5 py-2 rounded-xl transition">
+
+          View All
+
+        </button>
+
+      </div>
+
+      <!-- Table -->
+
+      <div class="overflow-x-auto">
+
+        <table class="w-full min-w-[700px]">
+
+          <thead>
+
+            <tr class="bg-slate-100 text-slate-700">
+
+              <th class="p-4 text-left">Order ID</th>
+              <th class="p-4 text-left">Customer</th>
+              <th class="p-4 text-center">Product</th>
+              <th class="p-4 text-center">Amount</th>
+              <th class="p-4 text-center">Status</th>
+
+            </tr>
+
+          </thead>
+
+          <tbody>
+
+            <tr class="border-b hover:bg-slate-50">
+
+              <td class="p-4 font-bold">
+                ORD1001
+              </td>
+
+              <td>
+                John
+              </td>
+
+              <td class="text-center">
+                Laptop
+              </td>
+
+              <td class="text-center font-bold text-green-600">
+                ₹55,000
+              </td>
+
+              <td class="text-center">
+
+                <span
+                class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm">
+
+                  Delivered
+
+                </span>
+
+              </td>
+
+            </tr>
+
+            <tr class="border-b hover:bg-slate-50">
+
+              <td class="p-4 font-bold">
+                ORD1002
+              </td>
+
+              <td>
+                Priya
+              </td>
+
+              <td class="text-center">
+                Smart Watch
+              </td>
+
+              <td class="text-center font-bold text-green-600">
+                ₹9,000
+              </td>
+
+              <td class="text-center">
+
+                <span
+                class="bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-sm">
+
+                  Pending
+
+                </span>
+
+              </td>
+
+            </tr>
+
+            <tr class="hover:bg-slate-50">
+
+              <td class="p-4 font-bold">
+                ORD1003
+              </td>
+
+              <td>
+                David
+              </td>
+
+              <td class="text-center">
+                Printer
+              </td>
+
+              <td class="text-center font-bold text-green-600">
+                ₹8,500
+              </td>
+
+              <td class="text-center">
+
+                <span
+                class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm">
+
+                  Processing
+
+                </span>
+
+              </td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  </main>
+
+</div>
+
+<!-- Notification Modal -->
+
+<div
+id="notificationModal"
+class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-5">
+
+  <div class="bg-white w-full max-w-md rounded-3xl shadow-xl p-6">
+
+    <div class="flex items-center justify-between mb-5">
+
+      <h1 class="text-2xl font-bold text-slate-800">
+        Notifications
+      </h1>
+
+      <button
+      onclick="closeNotifications()"
+      class="text-red-500 text-2xl">
+
+        <i class="fa-solid fa-xmark"></i>
+
+      </button>
+
+    </div>
+
+    <div class="space-y-4">
+
+      <div class="bg-slate-100 p-4 rounded-2xl">
+
+        <h2 class="font-semibold text-slate-800">
+          New Order Received
+        </h2>
+
+        <p class="text-slate-500 text-sm mt-1">
+          Order #INV1025 created successfully.
+        </p>
+
+      </div>
+
+      <div class="bg-slate-100 p-4 rounded-2xl">
+
+        <h2 class="font-semibold text-slate-800">
+          Low Stock Alert
+        </h2>
+
+        <p class="text-slate-500 text-sm mt-1">
+          Printer stock is below minimum level.
+        </p>
+
+      </div>
+
+      <div class="bg-slate-100 p-4 rounded-2xl">
+
+        <h2 class="font-semibold text-slate-800">
+          Payment Received
+        </h2>
+
+        <p class="text-slate-500 text-sm mt-1">
+          ₹5,000 payment received from John.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- Scripts -->
+
+<script>
+
+function toggleDarkMode() {
+
+  document.documentElement.classList.toggle("dark");
+
+  // Save Theme
+
+  if (
+    document.documentElement.classList.contains("dark")
+  ) {
+
+    localStorage.setItem("theme", "dark");
+
+  } else {
+
+    localStorage.setItem("theme", "light");
+
+  }
+
+}
+
+// Load Saved Theme
+
+if (localStorage.getItem("theme") === "dark") {
+
+  document.documentElement.classList.add("dark");
+
+}
+function showNotifications() {
+
+  document
+  .getElementById("notificationModal")
+  .classList.remove("hidden");
+
+  document
+  .getElementById("notificationModal")
+  .classList.add("flex");
+}
+
+function closeNotifications() {
+
+  document
+  .getElementById("notificationModal")
+  .classList.add("hidden");
+
+  document
+  .getElementById("notificationModal")
+  .classList.remove("flex");
+}
+
+function createNewSale() {
+
+  alert("Redirecting to Billing Counter...");
+
+  window.location.href = "billing.html";
+}
+
+/* Chart */
+
+const ctx =
+document.getElementById("salesChart");
+
+new Chart(ctx, {
+
+  type: "line",
+
+  data: {
+
+    labels: [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun"
+    ],
+
+    datasets: [{
+
+      label: "Sales",
+
+      data: [
+        12000,
+        19000,
+        30000,
+        25000,
+        40000,
+        50000
+      ],
+
+      borderColor: "#f97316",
+
+      backgroundColor: "rgba(249,115,22,0.2)",
+
+      fill: true,
+
+      tension: 0.4
+
+    }]
+
+  },
+
+  options: {
+
+    responsive: true,
+
+    plugins: {
+
+      legend: {
+
+        display: true
+
+      }
+
+    }
+
+  }
+
+});
+
+// Toggle Sidebar
+
+function toggleSidebar() {
+
+  const sidebar =
+  document.getElementById("sidebar");
+
+  const overlay =
+  document.getElementById("overlay");
+
+  sidebar.classList.toggle("-translate-x-full");
+
+  overlay.classList.toggle("hidden");
+
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Invoice Management</title>
+
+  <!-- Tailwind CSS -->
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome -->
+
+  <link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <!-- jsPDF -->
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+
+tailwind.config = {
+
+  darkMode: 'class'
+
+}
+
+</script>
+</head>
+
+<body class="bg-slate-100 dark:bg-slate-900 transition duration-300">
+
+<div class="flex min-h-screen relative">
+<!-- Mobile Menu Button -->
+
+<button
+id="menuBtn"
+onclick="toggleSidebar()"
+class="lg:hidden fixed top-5 left-5 z-50 bg-orange-500 text-white w-14 h-14 rounded-2xl shadow-xl">
+
+  <i class="fa-solid fa-bars text-xl"></i>
+
+</button>
+  <!-- Sidebar -->
+
+<aside
+id="sidebar"
+class="fixed lg:static top-0 left-0 z-40 w-72 h-screen bg-slate-900 text-white p-6 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 flex flex-col">
+
+
+    <!-- Logo -->
+
+    <div class="flex items-center gap-4 mb-10">
+
+      <div
+      class="w-14 h-14 bg-orange-500 rounded-2xl flex items-center justify-center">
+
+        <i class="fa-solid fa-store text-2xl"></i>
+
+      </div>
+
+      <div>
+
+        <h1 class="text-3xl font-bold text-orange-400">
+          SuperMart
+        </h1>
+
+        <p class="text-slate-400 text-sm">
+          Inventory System
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- Navigation -->
+
+    <nav class="flex flex-col gap-3">
+
+      <a
+      href="index.html"
+      class="hover:bg-slate-800 px-5 py-3 rounded-xl transition">
+
+        <i class="fa-solid fa-chart-line mr-2"></i>
+        Dashboard
+
+      </a>
+
+      <a
+      href="billing.html"
+      class="hover:bg-slate-800 px-5 py-3 rounded-xl transition">
+
+        <i class="fa-solid fa-cash-register mr-2"></i>
+        Billing Counter
+
+      </a>
+
+      <a
+      href="products.html"
+      class="hover:bg-slate-800 px-5 py-3 rounded-xl transition">
+
+        <i class="fa-solid fa-boxes-stacked mr-2"></i>
+        Products
+
+      </a>
+
+      <a
+      href="customers.html"
+      class="hover:bg-slate-800 px-5 py-3 rounded-xl transition">
+
+        <i class="fa-solid fa-users mr-2"></i>
+        Customers
+
+      </a>
+
+      <a
+      href="suppliers.html"
+      class="hover:bg-slate-800 px-5 py-3 rounded-xl transition">
+
+        <i class="fa-solid fa-truck mr-2"></i>
+        Suppliers
+
+      </a>
+
+      <a
+      href="invoices.html"
+      class="bg-orange-500 px-5 py-3 rounded-xl font-semibold">
+
+        <i class="fa-solid fa-file-invoice mr-2"></i>
+        Invoices
+
+      </a>
+
+      <a
+      href="reports.html"
+      class="hover:bg-slate-800 px-5 py-3 rounded-xl transition">
+
+        <i class="fa-solid fa-chart-pie mr-2"></i>
+        Reports
+
+      </a>
+
+      <a
+      href="settings.html"
+      class="hover:bg-slate-800 px-5 py-3 rounded-xl transition">
+
+        <i class="fa-solid fa-gear mr-2"></i>
+        Settings
+
+      </a>
+
+    </nav>
+
+    <!-- Profile -->
+
+    <div
+    class="bg-slate-800 p-5 rounded-2xl mt-auto">
+
+      <div class="flex items-center gap-4">
+
+        <div
+        class="w-14 h-14 rounded-full bg-orange-500 flex items-center justify-center text-2xl">
+
+          👨
+
+        </div>
+
+        <div>
+
+          <h2 class="font-bold">
+            Admin
+          </h2>
+
+          <p class="text-slate-400 text-sm">
+            Store Manager
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+<!-- Close Button -->
+
+<div class="flex justify-end lg:hidden mb-5">
+
+  <button
+  onclick="toggleSidebar()"
+  class="text-white text-3xl">
+
+    <i class="fa-solid fa-xmark"></i>
+
+  </button>
+
+</div>
+  </aside>
+<!-- Overlay -->
+
+<div
+id="overlay"
+onclick="toggleSidebar()"
+class="fixed inset-0 bg-black/50 z-30 hidden lg:hidden">
+
+</div>
+  <!-- Main Content -->
+
+  <main class="flex-1 p-4 sm:p-6 lg:p-10 overflow-hidden lg:ml-0">
+
+    <!-- Header -->
+<button
+onclick="toggleDarkMode()"
+class="bg-slate-800 text-white px-5 py-3 rounded-2xl font-semibold">
+
+  🌙 Dark Mode
+
+</button>
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 mb-10 mt-20 lg:mt-0">
+
+      <div>
+
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-800">
+          Invoice Store
+        </h1>
+
+        <p class="text-slate-500 mt-2">
+          Inventory Invoice Management System
+        </p>
+
+      </div>
+
+      <div>
+
+        <button
+        onclick="openModal()"
+        class="bg-blue-500 hover:bg-blue-600 text-white px-8 py-4 rounded-2xl text-lg font-semibold shadow transition">
+
+          <i class="fa-solid fa-plus mr-2"></i>
+          Create Invoice
+
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- Dashboard Cards -->
+
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 mb-8">
+
+      <!-- Total Invoices -->
+
+      <div class="bg-white p-6 rounded-3xl shadow">
+
+        <div class="flex items-center justify-between">
+
+          <div>
+
+            <h2 class="text-slate-500 text-lg">
+              Total Invoices
+            </h2>
+
+            <h1
+            id="totalInvoices"
+            class="text-4xl font-bold mt-3 text-blue-600">
+
+              0
+
+            </h1>
+
+          </div>
+
+          <div
+          class="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center">
+
+            <i class="fa-solid fa-file-invoice text-blue-500 text-2xl"></i>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Revenue -->
+
+      <div class="bg-white p-6 rounded-3xl shadow">
+
+        <div class="flex items-center justify-between">
+
+          <div>
+
+            <h2 class="text-slate-500 text-lg">
+              Total Revenue
+            </h2>
+
+            <h1
+            id="totalRevenue"
+            class="text-4xl font-bold mt-3 text-green-600">
+
+              ₹0
+
+            </h1>
+
+          </div>
+
+          <div
+          class="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center">
+
+            <i class="fa-solid fa-wallet text-green-500 text-2xl"></i>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Paid -->
+
+      <div class="bg-white p-6 rounded-3xl shadow">
+
+        <div class="flex items-center justify-between">
+
+          <div>
+
+            <h2 class="text-slate-500 text-lg">
+              Paid Invoices
+            </h2>
+
+            <h1
+            id="paidInvoices"
+            class="text-4xl font-bold mt-3 text-purple-600">
+
+              0
+
+            </h1>
+
+          </div>
+
+          <div
+          class="w-16 h-16 bg-purple-100 rounded-2xl flex items-center justify-center">
+
+            <i class="fa-solid fa-circle-check text-purple-500 text-2xl"></i>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Pending -->
+
+      <div class="bg-white p-6 rounded-3xl shadow">
+
+        <div class="flex items-center justify-between">
+
+          <div>
+
+            <h2 class="text-slate-500 text-lg">
+              Pending Payments
+            </h2>
+
+            <h1
+            id="pendingInvoices"
+            class="text-4xl font-bold mt-3 text-orange-500">
+
+              0
+
+            </h1>
+
+          </div>
+
+          <div
+          class="w-16 h-16 bg-orange-100 rounded-2xl flex items-center justify-center">
+
+            <i class="fa-solid fa-clock text-orange-500 text-2xl"></i>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Invoice Table -->
+
+    <div class="bg-white p-6 rounded-3xl shadow">
+
+      <!-- Search -->
+
+      <div class="flex flex-col lg:flex-row gap-4 mb-6">
+
+        <div class="relative flex-1">
+
+          <i class="fa-solid fa-search absolute left-4 top-5 text-slate-400"></i>
+
+          <input
+          type="text"
+          id="search"
+          placeholder="Search Invoice..."
+          class="border border-slate-200 p-4 pl-12 rounded-2xl w-full outline-none focus:ring-2 focus:ring-blue-400"
+          onkeyup="searchInvoices()">
+
+        </div>
+
+        <select
+        id="filter"
+        onchange="filterInvoices()"
+        class="border border-slate-200 p-4 rounded-2xl outline-none focus:ring-2 focus:ring-blue-400">
+
+          <option value="all">All Status</option>
+          <option value="Paid">Paid</option>
+          <option value="Pending">Pending</option>
+
+        </select>
+
+      </div>
+
+      <!-- Table -->
+
+      <div class="overflow-x-auto">
+
+        <table class="w-full min-w-[1100px]">
+
+          <thead>
+
+            <tr class="bg-slate-100 text-slate-700">
+
+              <th class="p-4 text-left">Invoice ID</th>
+              <th class="p-4">Customer</th>
+              <th class="p-4">Date</th>
+              <th class="p-4">Products</th>
+              <th class="p-4">GST</th>
+              <th class="p-4">Total</th>
+              <th class="p-4">Payment</th>
+              <th class="p-4">Status</th>
+              <th class="p-4">Action</th>
+
+            </tr>
+
+          </thead>
+
+          <tbody id="invoiceTable"></tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  </main>
+
+</div>
+
+<!-- Add Invoice Modal -->
+
+<div
+id="invoiceModal"
+class="fixed inset-0 bg-black/60 hidden items-center justify-center z-50 p-5">
+
+  <div class="bg-white p-8 rounded-3xl w-full max-w-xl">
+
+    <div class="flex items-center justify-between mb-6">
+
+      <h1 class="text-3xl font-bold">
+        Create Invoice
+      </h1>
+
+      <button
+      onclick="closeModal()"
+      class="text-red-500 text-2xl">
+
+        <i class="fa-solid fa-xmark"></i>
+
+      </button>
+
+    </div>
+
+    <div class="space-y-4">
+
+      <input
+      type="text"
+      id="customerName"
+      placeholder="Customer Name"
+      class="border border-slate-200 p-4 rounded-2xl w-full">
+
+      <input
+      type="date"
+      id="invoiceDate"
+      class="border border-slate-200 p-4 rounded-2xl w-full">
+
+      <input
+      type="number"
+      id="productCount"
+      placeholder="Products Count"
+      class="border border-slate-200 p-4 rounded-2xl w-full">
+
+      <input
+      type="number"
+      id="gstAmount"
+      placeholder="GST Amount"
+      class="border border-slate-200 p-4 rounded-2xl w-full">
+
+      <input
+      type="number"
+      id="invoiceTotal"
+      placeholder="Total Amount"
+      class="border border-slate-200 p-4 rounded-2xl w-full">
+
+      <select
+      id="paymentMethod"
+      class="border border-slate-200 p-4 rounded-2xl w-full">
+
+        <option value="Cash">Cash</option>
+        <option value="UPI">UPI</option>
+        <option value="Card">Card</option>
+
+      </select>
+
+      <select
+      id="invoiceStatus"
+      class="border border-slate-200 p-4 rounded-2xl w-full">
+
+        <option value="Paid">Paid</option>
+        <option value="Pending">Pending</option>
+
+      </select>
+
+    </div>
+
+    <div class="flex gap-4 mt-6">
+
+      <button
+      onclick="addInvoice()"
+      class="bg-green-500 hover:bg-green-600 text-white px-6 py-4 rounded-2xl w-full font-semibold">
+
+        Save Invoice
+
+      </button>
+
+      <button
+      onclick="closeModal()"
+      class="bg-red-500 hover:bg-red-600 text-white px-6 py-4 rounded-2xl w-full font-semibold">
+
+        Cancel
+
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+function toggleDarkMode() {
+
+  document.documentElement.classList.toggle("dark");
+
+  // Save Theme
+
+  if (
+    document.documentElement.classList.contains("dark")
+  ) {
+
+    localStorage.setItem("theme", "dark");
+
+  } else {
+
+    localStorage.setItem("theme", "light");
+
+  }
+
+}
+
+// Load Saved Theme
+
+if (localStorage.getItem("theme") === "dark") {
+
+  document.documentElement.classList.add("dark");
+
+}
+let invoices = [
+
+  {
+    id: "INV1001",
+    customer: "John",
+    date: "2026-05-10",
+    products: 5,
+    gst: 90,
+    total: 500,
+    payment: "UPI",
+    status: "Paid"
+  },
+
+  {
+    id: "INV1002",
+    customer: "Sophia",
+    date: "2026-05-12",
+    products: 3,
+    gst: 180,
+    total: 1200,
+    payment: "Cash",
+    status: "Pending"
+  },
+
+  {
+    id: "INV1003",
+    customer: "David",
+    date: "2026-05-14",
+    products: 8,
+    gst: 350,
+    total: 2500,
+    payment: "Card",
+    status: "Paid"
+  },
+
+  {
+    id: "INV1004",
+    customer: "Priya",
+    date: "2026-05-15",
+    products: 2,
+    gst: 100,
+    total: 800,
+    payment: "UPI",
+    status: "Pending"
+  },
+
+  {
+    id: "INV1005",
+    customer: "Arun",
+    date: "2026-05-16",
+    products: 6,
+    gst: 450,
+    total: 3200,
+    payment: "Cash",
+    status: "Paid"
+  }
+
+];
+
+function renderInvoices(data = invoices) {
+
+  const table =
+  document.getElementById("invoiceTable");
+
+  table.innerHTML = "";
+
+  data.forEach(invoice => {
+
+    const statusColor =
+    invoice.status === "Paid"
+    ? "bg-green-100 text-green-700"
+    : "bg-orange-100 text-orange-700";
+
+    table.innerHTML += `
+
+      <tr class="border-b hover:bg-slate-50 transition">
+
+        <td class="p-4 font-bold text-blue-600">
+          ${invoice.id}
+        </td>
+
+        <td class="text-center font-semibold">
+          ${invoice.customer}
+        </td>
+
+        <td class="text-center">
+          ${invoice.date}
+        </td>
+
+        <td class="text-center">
+          ${invoice.products}
+        </td>
+
+        <td class="text-center">
+          ₹${invoice.gst}
+        </td>
+
+        <td class="text-center font-bold text-green-600">
+          ₹${invoice.total}
+        </td>
+
+        <td class="text-center">
+          ${invoice.payment}
+        </td>
+
+        <td class="text-center">
+
+          <span class="${statusColor} px-4 py-2 rounded-full text-sm font-semibold">
+
+            ${invoice.status}
+
+          </span>
+
+        </td>
+
+        <td class="text-center">
+
+          <div class="flex flex-col gap-2 items-center">
+
+            <button
+            onclick="downloadInvoice('${invoice.id}')"
+            class="bg-purple-500 hover:bg-purple-600 text-white px-4 py-2 rounded-xl w-28 transition">
+
+              PDF
+
+            </button>
+
+            <button
+            onclick="deleteInvoice('${invoice.id}')"
+            class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-xl w-28 transition">
+
+              Delete
+
+            </button>
+
+          </div>
+
+        </td>
+
+      </tr>
+
+    `;
+  });
+
+  updateDashboard();
+}
+
+function updateDashboard() {
+
+  document.getElementById("totalInvoices").innerText =
+  invoices.length;
+
+  const revenue =
+  invoices.reduce((sum, invoice) =>
+    sum + invoice.total, 0);
+
+  document.getElementById("totalRevenue").innerText =
+  `₹${revenue}`;
+
+  const paid =
+  invoices.filter(invoice =>
+    invoice.status === "Paid"
+  );
+
+  document.getElementById("paidInvoices").innerText =
+  paid.length;
+
+  const pending =
+  invoices.filter(invoice =>
+    invoice.status === "Pending"
+  );
+
+  document.getElementById("pendingInvoices").innerText =
+  pending.length;
+}
+
+function searchInvoices() {
+
+  const keyword =
+  document.getElementById("search")
+  .value
+  .toLowerCase();
+
+  const filtered =
+  invoices.filter(invoice =>
+    invoice.id.toLowerCase().includes(keyword)
+  );
+
+  renderInvoices(filtered);
+}
+
+function filterInvoices() {
+
+  const value =
+  document.getElementById("filter").value;
+
+  if (value === "Paid") {
+
+    renderInvoices(
+      invoices.filter(invoice =>
+        invoice.status === "Paid"
+      )
+    );
+
+  } else if (value === "Pending") {
+
+    renderInvoices(
+      invoices.filter(invoice =>
+        invoice.status === "Pending"
+      )
+    );
+
+  } else {
+
+    renderInvoices(invoices);
+  }
+}
+
+function openModal() {
+
+  document
+  .getElementById("invoiceModal")
+  .classList.remove("hidden");
+
+  document
+  .getElementById("invoiceModal")
+  .classList.add("flex");
+}
+
+function closeModal() {
+
+  document
+  .getElementById("invoiceModal")
+  .classList.add("hidden");
+
+  document
+  .getElementById("invoiceModal")
+  .classList.remove("flex");
+}
+
+function addInvoice() {
+
+  const customer =
+  document.getElementById("customerName").value;
+
+  const date =
+  document.getElementById("invoiceDate").value;
+
+  const products =
+  document.getElementById("productCount").value;
+
+  const gst =
+  document.getElementById("gstAmount").value;
+
+  const total =
+  document.getElementById("invoiceTotal").value;
+
+  const payment =
+  document.getElementById("paymentMethod").value;
+
+  const status =
+  document.getElementById("invoiceStatus").value;
+
+  if (!customer || !date || !products || !gst || !total) {
+
+    alert("Please fill all fields");
+
+    return;
+  }
+
+  invoices.push({
+
+    id: "INV" + Date.now(),
+
+    customer,
+
+    date,
+
+    products: Number(products),
+
+    gst: Number(gst),
+
+    total: Number(total),
+
+    payment,
+
+    status
+
+  });
+
+  renderInvoices();
+
+  closeModal();
+
+  clearFields();
+}
+
+function clearFields() {
+
+  document.getElementById("customerName").value = "";
+
+  document.getElementById("invoiceDate").value = "";
+
+  document.getElementById("productCount").value = "";
+
+  document.getElementById("gstAmount").value = "";
+
+  document.getElementById("invoiceTotal").value = "";
+}
+
+function deleteInvoice(id) {
+
+  invoices =
+  invoices.filter(invoice =>
+    invoice.id !== id);
+
+  renderInvoices();
+}
+
+function downloadInvoice(id) {
+
+  const invoice =
+  invoices.find(item =>
+    item.id === id
+  );
+
+  const { jsPDF } =
+  window.jspdf;
+
+  const doc =
+  new jsPDF();
+
+  doc.setFontSize(22);
+
+  doc.text("Invoice Receipt", 20, 20);
+
+  doc.setFontSize(14);
+
+  doc.text(`Invoice ID : ${invoice.id}`, 20, 40);
+
+  doc.text(`Customer : ${invoice.customer}`, 20, 55);
+
+  doc.text(`Date : ${invoice.date}`, 20, 70);
+
+  doc.text(`Products : ${invoice.products}`, 20, 85);
+
+  doc.text(`GST : ₹${invoice.gst}`, 20, 100);
+
+  doc.text(`Total : ₹${invoice.total}`, 20, 115);
+
+  doc.text(`Payment : ${invoice.payment}`, 20, 130);
+
+  doc.text(`Status : ${invoice.status}`, 20, 145);
+
+  doc.save(`${invoice.id}.pdf`);
+}
+
+renderInvoices();
+
+// Toggle Sidebar
+
+function toggleSidebar() {
+
+  const sidebar =
+  document.getElementById("sidebar");
+
+  const overlay =
+  document.getElementById("overlay");
+
+  sidebar.classList.toggle("-translate-x-full");
+
+  overlay.classList.toggle("hidden");
+
+}
+</script>
+
+</body>
+</html>
